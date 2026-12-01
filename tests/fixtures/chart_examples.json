@@ -1,0 +1,122 @@
+{
+  "note": "Synthetic design fixture only. All amounts in NGN kobo; no real user data. Actual allocation example assumes rent annual capacity allows advance funding and 150,000 NGN emergency savings capacity, debt fully funded. Expense chart excludes capital deployment.",
+  "currency": "NGN",
+  "configured_bps": [
+    {
+      "label": "Living Expenses",
+      "color": "#F59E80",
+      "value": 2500
+    },
+    {
+      "label": "Crypto Reinvestment",
+      "color": "#7B61FF",
+      "value": 3000
+    },
+    {
+      "label": "Debt Repayment",
+      "color": "#FF5E7E",
+      "value": 2000
+    },
+    {
+      "label": "Emergency Savings",
+      "color": "#60A5FA",
+      "value": 1000
+    },
+    {
+      "label": "Rent",
+      "color": "#00F5A0",
+      "value": 1000
+    },
+    {
+      "label": "Lifestyle",
+      "color": "#F5B942",
+      "value": 300
+    },
+    {
+      "label": "Giving",
+      "color": "#8A94A6",
+      "value": 200
+    }
+  ],
+  "actual_allocation_minor": [
+    {
+      "label": "Living Expenses",
+      "color": "#F59E80",
+      "value": 20000000
+    },
+    {
+      "label": "Crypto Reinvestment",
+      "color": "#7B61FF",
+      "value": 24000000
+    },
+    {
+      "label": "Debt Repayment",
+      "color": "#FF5E7E",
+      "value": 0
+    },
+    {
+      "label": "Emergency Savings",
+      "color": "#60A5FA",
+      "value": 15000000
+    },
+    {
+      "label": "Rent",
+      "color": "#00F5A0",
+      "value": 17000000
+    },
+    {
+      "label": "Lifestyle",
+      "color": "#F5B942",
+      "value": 2400000
+    },
+    {
+      "label": "Giving",
+      "color": "#8A94A6",
+      "value": 1600000
+    },
+    {
+      "label": "Unallocated",
+      "color": "#CBD5E1",
+      "value": 0
+    }
+  ],
+  "expense_minor": [
+    {
+      "label": "Living Expenses",
+      "color": "#F59E80",
+      "value": 12000000
+    },
+    {
+      "label": "Crypto Reinvestment",
+      "color": "#7B61FF",
+      "value": 2000000
+    },
+    {
+      "label": "Debt Repayment",
+      "color": "#FF5E7E",
+      "value": 5000000
+    },
+    {
+      "label": "Emergency Savings",
+      "color": "#60A5FA",
+      "value": 0
+    },
+    {
+      "label": "Rent",
+      "color": "#00F5A0",
+      "value": 0
+    },
+    {
+      "label": "Lifestyle",
+      "color": "#F5B942",
+      "value": 3000000
+    },
+    {
+      "label": "Giving",
+      "color": "#8A94A6",
+      "value": 1000000
+    }
+  ],
+  "total_income_minor": 80000000,
+  "total_expenses_minor": 23000000
+}

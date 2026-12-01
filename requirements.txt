@@ -1,0 +1,5 @@
+# Compatible dependency ranges; freeze the resolved versions after installation.
+Django>=5.2,<5.3
+python-dotenv>=1.1,<2
+pandas>=2.2.3,<3
+plotly>=6,<7

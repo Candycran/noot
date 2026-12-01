@@ -1,0 +1,19 @@
+{% load static %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{ active.label }} | Noot development preview</title>
+<link rel="icon" href="{% static 'noot/brand/noot-symbol.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'noot/css/tokens.css' %}">
+<link rel="stylesheet" href="{% static 'noot/css/components.css' %}">
+<link rel="stylesheet" href="{% static 'noot/css/shell.css' %}"></head><body>
+<a class="skip" href="#main-content">Skip to content</a>
+<div class="app-shell">
+<aside class="sidebar"><a class="brand" href="{% url 'dashboard' %}"><img src="{% static 'noot/brand/noot-wordmark.svg' %}" alt="Noot" width="128" height="50"></a>
+<nav aria-label="Desktop navigation">{% for item in nav %}{% include 'components/nav_link.html' %}{% endfor %}</nav>
+<p class="sidebar-note muted">Every win has a purpose.</p></aside>
+<main class="main" id="main-content" tabindex="-1">
+<header class="shell-header"><a class="mobile-brand" href="{% url 'dashboard' %}"><img src="{% static 'noot/brand/noot-symbol.svg' %}" alt="Noot" width="40" height="40"></a><h1>{{ active.label }}</h1><span class="dev-label">Development preview</span></header>
+{% block content %}{% endblock %}
+</main></div>
+<nav class="mobile-nav" aria-label="Mobile navigation">{% for item in mobile_primary %}{% include 'components/nav_link.html' with compact=True %}{% endfor %}
+<details class="more-menu"><summary>More</summary><nav class="more-panel" aria-label="More sections">{% for item in mobile_secondary %}{% include 'components/nav_link.html' %}{% endfor %}</nav></details>
+</nav></body></html>

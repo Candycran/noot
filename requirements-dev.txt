@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8,<10
+pytest-django>=4.11,<5
+playwright>=1.50,<2
+pytest-playwright>=0.7,<1
+pip-audit>=2.8,<3

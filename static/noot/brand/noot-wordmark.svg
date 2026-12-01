@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="260 210 825 330" role="img" aria-label="Noot">
+ <path d="M283 470V235H319L429 400V235H472V470H436L326 307V470Z" fill="#00F5A0"/>
+ <circle cx="599" cy="378" r="77" fill="none" stroke="#F3F4F6" stroke-width="36"/>
+ <path d="M814 301 A77 77 0 1 0 891 378" fill="none" stroke="#F3F4F6" stroke-width="36"/>
+ <path d="M832 266 A94 94 0 0 1 926 360 H832Z" fill="#7B61FF"/>
+ <path d="M707 436 L737 479 L707 522 L677 479Z" fill="#00F5A0"/>
+ <path d="M979 259H1019V297H1060V336H1019V407Q1019 435 1047 435H1060V470H1041Q979 470 979 412V336H949V297Q979 297 979 268Z" fill="#00F5A0"/>
+</svg>

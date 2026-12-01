@@ -1,0 +1,1 @@
+<a class="nav-link" href="{% if item.key == 'dashboard' %}{% url 'dashboard' %}{% else %}{% url 'preview-section' item.key %}{% endif %}" {% if active.key == item.key %}aria-current="page"{% endif %}>{% if compact %}{{ item.short }}{% else %}{{ item.label }}{% endif %}</a>

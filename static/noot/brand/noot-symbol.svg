@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" role="img" aria-label="Noot">
+  <rect width="760" height="760" rx="182" fill="#0B0E14"/>
+  <g transform="translate(-132 -132)">
+    <circle cx="374" cy="512" r="98.5" fill="none" stroke="#F3F4F6" stroke-width="39.5"/>
+    <path d="M649.5 413.5 A98.5 98.5 0 1 0 748 512" fill="none" stroke="#F3F4F6" stroke-width="39.5"/>
+    <path d="M669 374 A118.5 118.5 0 0 1 787.5 492.5 H669Z" fill="#7B61FF"/>
+    <path d="M512 589 Q526 612 552 635 L512 704 L472 635 Q498 612 512 589Z" fill="#00F5A0"/>
+  </g>
+</svg>

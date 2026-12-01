@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block content %}
+<p class="notice">Day 4 local UI shell. No account or financial data is loaded. Financial features are not implemented yet.</p>
+{% if active.key == 'dashboard' %}
+<section class="hero-grid" aria-label="Financial position summary">
+<article class="panel hero"><p class="muted">Available to spend</p><p class="money hero-amount">Not calculated</p><p class="muted">Earmarked funds: not calculated</p><div class="actions"><button type="button" class="btn btn-primary" disabled>Record a Win</button><button type="button" class="btn" disabled>Add Expense</button></div></article>
+<div class="metric-grid">{% for label in metrics %}<article class="panel"><h2 class="metric-title">{{ label }}</h2><p class="money metric-value">Not calculated</p></article>{% endfor %}</div></section>
+<section class="chart-row" aria-label="Income activity and allocation"><article class="panel"><h2>Income Activity</h2><p class="empty">No financial data available in the preview.</p></article><article class="panel"><h2>Income Allocation</h2><p class="empty">Actual allocation chart will appear after income is recorded in the implemented application.</p></article></section>
+<section class="lower-grid" aria-label="Targets, expenses and obligations"><article class="panel"><h2>Target Progress</h2><p class="empty">Targets are not configured.</p></article><article class="panel"><h2>Expenses</h2><p class="empty">No recorded expenses.</p></article><article class="panel"><h2>Recurring Bills</h2><p class="empty">No configured bills.</p></article></section>
+<section class="panel"><h2>Recent Transactions</h2><p class="empty">No transactions are displayed in this preview.</p></section>
+{% else %}<section class="panel"><h2>{{ active.label }}</h2><p>This section is reserved for the approved Version 1 functionality. Implementation is scheduled for a later milestone.</p><a class="btn" href="{% url 'dashboard' %}">Back to dashboard</a></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard — Noot Mobile</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+
+<link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/preview.js"></script><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="bg-background text-on-background font-body antialiased" data-preview-variant="mobile"><div class="noot-preview-notice" role="note"><strong>Development preview · Fictional sample data</strong><span>Design reference only. No account, financial records, payments or security operations are active.</span><nav aria-label="Preview pages"><a href="/">Dashboard</a> · <a href="/preview/profile/">Profile</a> · <a href="/preview/auth/">Authentication</a> · <a href="/preview/setup/">Setup</a></nav></div>
+<div class="flex flex-col bg-background text-on-background pb-24 min-h-screen" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Compact Mobile Header (56px) -->
+<header class="sticky top-0 z-20 h-14 px-4 bg-surface border-b border-outline flex items-center justify-between gap-2">
+<a class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded overflow-hidden shrink-0" data-preview-link="true" href="/">
+<img alt="noot" class="h-8 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
+</a>
+<div class="flex items-center gap-2">
+<label class="flex items-center">
+<span class="sr-only">Reporting period</span>
+<select aria-label="Reporting period" autocomplete="off" class="min-h-9 rounded-input bg-surface-muted border border-outline px-2.5 py-1 font-label text-label-sm text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="">
+<option selected="" value="2026-11">Nov 2026</option>
+<option value="2026-10">Oct 2026</option>
+<option value="2026-09">Sep 2026</option>
+</select>
+</label>
+<button aria-label="Record a Win" class="inline-flex items-center justify-center min-h-9 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-preview-route="/preview/income/" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] mr-1">add</span>
+<span data-design-text-token="label-sm">Win</span>
+</button>
+</div>
+</header>
+<!-- Stacked Priority Content -->
+<main class="flex-1 px-4 pt-4 flex flex-col gap-4">
+<!-- 1. Primary Hero: Available to Spend vs Earmarked -->
+<article class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-4" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated">
+<div class="flex items-start justify-between gap-2">
+<div>
+<span class="font-label text-label-sm text-on-surface-muted block" data-design-text-token="label-sm">Available to Spend</span>
+<p class="font-balance text-balance-lg-mobile text-on-surface tabular-nums mt-0.5" data-design-text-token="balance-lg-mobile">₦645,000</p>
+</div>
+<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-primary-container text-on-primary-container font-label text-label-sm shrink-0" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status">
+<span aria-hidden="true" class="material-symbols-outlined text-[14px]">check_circle</span>
+<span data-design-text-token="label-sm">Spendable</span>
+</span>
+</div>
+<div class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Earmarked Reserve</span>
+<span class="font-balance text-balance-sm text-savings tabular-nums" data-design-text-token="balance-sm">₦2,495,000</span>
+</div>
+<!-- Touch-Friendly 44px Quick Actions -->
+<div class="grid grid-cols-2 gap-2.5">
+<button class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded bg-primary text-on-primary font-label text-label-lg whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" data-preview-route="/preview/income/" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] shrink-0">add_circle</span>
+<span data-design-text-token="label-lg">Record Win</span>
+</button>
+<button class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-component-id="button-with-icon-secondary" data-component-type="button" data-component-variant="secondary" data-preview-route="/preview/expenses/" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-expense shrink-0">receipt_long</span>
+<span data-design-text-token="label-lg">Add Expense</span>
+</button>
+</div>
+</article>
+<!-- 2. 2x2 Key Financial Snapshot -->
+<section aria-label="Monthly summary" class="grid grid-cols-2 gap-3">
+<article class="bg-surface border border-outline rounded-md p-3.5 flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Recorded Income</span>
+<span class="font-balance text-balance-sm text-primary tabular-nums" data-design-text-token="balance-sm">₦3,800,000</span>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">4 wins in Nov</span>
+</article>
+<article class="bg-surface border border-outline rounded-md p-3.5 flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Recorded Expenses</span>
+<span class="font-balance text-balance-sm text-expense tabular-nums" data-design-text-token="balance-sm">₦660,000</span>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">17.4% of income</span>
+</article>
+<article class="bg-surface border border-outline rounded-md p-3.5 flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Web3 Capital</span>
+<span class="font-balance text-balance-sm text-on-secondary-container tabular-nums" data-design-text-token="balance-sm">₦850,000</span>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">₦290k deployed</span>
+</article>
+<article class="bg-surface border border-outline rounded-md p-3.5 flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Debt Remaining</span>
+<span class="font-balance text-balance-sm text-error tabular-nums" data-design-text-token="balance-sm">₦280,000</span>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">₦95k reserved</span>
+</article>
+</section>
+<!-- 3. Targets & Obligations Requiring Funding -->
+<section aria-label="Targets and obligations" class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+<header class="flex items-center justify-between">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Targets &amp; Bills</h2>
+<a class="font-label text-label-sm text-primary" data-preview-link="true" href="/preview/targets/">View All</a>
+</header>
+<div class="flex flex-col gap-2.5">
+<!-- Annual Rent -->
+<div class="p-3 rounded bg-surface-muted border border-outline flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Annual Rent (75%)</span>
+<span class="font-mono text-mono-sm text-savings tabular-nums" data-design-text-token="mono-sm">₦675k / ₦900k</span>
+</div>
+<div class="w-full h-1.5 rounded-full bg-surface overflow-hidden">
+<div class="h-full bg-savings rounded-full stitch-inline-cc16e6c996dc"></div>
+</div>
+</div>
+<!-- Mobile Data -->
+<div class="p-3 rounded bg-surface-muted border border-outline flex items-center justify-between gap-2">
+<div>
+<span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Mobile Data</span>
+<span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Target Met • Paid</span>
+</div>
+<span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₦30,000</span>
+</div>
+<!-- Ikeja Electric -->
+<div class="p-3 rounded bg-surface-muted border border-outline flex items-center justify-between gap-2">
+<div>
+<span class="font-body text-body-md text-on-surface block" data-design-text-token="body-md">Ikeja Electric Prepaid</span>
+<span class="font-label text-label-sm text-warning" data-design-text-token="label-sm">Due 02 Dec • Unfunded</span>
+</div>
+<span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₦25,000</span>
+</div>
+</div>
+</section>
+<!-- 4. Income Allocation Breakdown (Doughnut + Legend) -->
+<section aria-label="Income allocation" class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-4">
+<header class="flex items-center justify-between">
+<div>
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Income Allocation</h2>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">100% distributed across 7 buckets</p>
+</div>
+<a class="font-label text-label-sm text-primary" data-preview-link="true" href="/preview/budgets/">Edit</a>
+</header>
+<div class="flex flex-col items-center gap-4">
+<div class="relative w-40 h-40 flex items-center justify-center">
+<svg aria-label="Income allocation doughnut chart totaling ₦3,800,000" class="w-full h-full -rotate-90" role="img" viewbox="0 0 160 160">
+<circle class="text-surface-muted" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-width="18"></circle>
+<circle class="text-secondary" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="110.6 377" stroke-dashoffset="0" stroke-width="18"></circle>
+<circle class="text-expense" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="91.75 377" stroke-dashoffset="-113.1" stroke-width="18"></circle>
+<circle class="text-error" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="72.9 377" stroke-dashoffset="-207.35" stroke-width="18"></circle>
+<circle class="text-savings" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="35.2 377" stroke-dashoffset="-282.75" stroke-width="18"></circle>
+<circle class="text-primary" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="35.2 377" stroke-dashoffset="-320.45" stroke-width="18"></circle>
+<circle class="text-warning" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="8.81 377" stroke-dashoffset="-358.15" stroke-width="18"></circle>
+<circle class="text-on-surface-muted" cx="80" cy="80" fill="none" r="60" stroke="currentColor" stroke-dasharray="5.04 377" stroke-dashoffset="-369.46" stroke-width="18"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Allocated</span>
+<span class="font-balance text-balance-sm text-on-surface tabular-nums" data-design-text-token="balance-sm">₦3.80m</span>
+</div>
+</div>
+<div class="w-full flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-secondary shrink-0"></span>Crypto (30%)</span>
+<span class="font-mono text-mono-sm text-on-secondary-container tabular-nums" data-design-text-token="mono-sm">₦1,140,000</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-expense shrink-0"></span>Living (25%)</span>
+<span class="font-mono text-mono-sm text-expense tabular-nums" data-design-text-token="mono-sm">₦950,000</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-error shrink-0"></span>Debt (20%)</span>
+<span class="font-mono text-mono-sm text-error tabular-nums" data-design-text-token="mono-sm">₦760,000</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-savings shrink-0"></span>Emergency (10%)</span>
+<span class="font-mono text-mono-sm text-savings tabular-nums" data-design-text-token="mono-sm">₦380,000</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-primary shrink-0"></span>Rent (10%)</span>
+<span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">₦380,000</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-warning shrink-0"></span>Lifestyle (3%)</span>
+<span class="font-mono text-mono-sm text-warning tabular-nums" data-design-text-token="mono-sm">₦114,000</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-2 font-body text-body-md text-on-surface" data-design-text-token="body-md"><span class="w-2.5 h-2.5 rounded-sm bg-on-surface-muted shrink-0"></span>Giving (2%)</span>
+<span class="font-mono text-mono-sm text-on-surface-muted tabular-nums" data-design-text-token="mono-sm">₦76,000</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Recent Transactions (Mobile List) -->
+<section aria-label="Recent transactions" class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+<header class="flex items-center justify-between">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Activity</h2>
+<a class="font-label text-label-sm text-primary" data-preview-link="true" href="/preview/income/">History</a>
+</header>
+<div class="divide-y divide-outline">
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">ZKsync Bug Bounty</p>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">29 Nov • 771.60 USDC</p>
+</div>
+<span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">+₦1,250,000</span>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">MTN Fiber &amp; Data</p>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">28 Nov • Living</p>
+</div>
+<span class="font-mono text-mono-sm text-expense tabular-nums shrink-0" data-design-text-token="mono-sm">-₦30,000</span>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<p class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">DeFi UI Retainer</p>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">24 Nov • $1,000 USD</p>
+</div>
+<span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">+₦1,620,000</span>
+</div>
+</div>
+</section>
+</main>
+<!-- More Menu Drawer (Hidden by default) -->
+<div aria-label="More navigation" aria-modal="true" class="hidden fixed inset-0 z-30 bg-background/80 flex items-end" id="more-menu-drawer" role="dialog">
+<div class="w-full bg-surface border-t border-outline rounded-t-lg p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between pb-2 border-b border-outline">
+<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">More Sections</span>
+<button aria-label="Close more menu" class="w-11 h-11 inline-flex items-center justify-center rounded text-on-surface-muted hover:text-on-surface" id="close-more-menu" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/budgets/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">donut_small</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Budgets &amp; Allocations</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/bills/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-warning">event_repeat</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Recurring Bills</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/capital/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-secondary">token</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Web3 Capital</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/reports/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-savings">bar_chart</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics &amp; Reports</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/settings/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-muted">settings</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+</a>
+</div>
+</div>
+<!-- Fixed Mobile Bottom Navigation -->
+<nav aria-label="Mobile primary" class="fixed bottom-0 inset-x-0 z-20 h-16 bg-surface border-t border-outline grid grid-cols-5">
+<a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary min-h-[44px]" data-preview-link="true" href="/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/preview/income/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">south_west</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Income</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/preview/expenses/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">north_east</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/preview/targets/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">flag</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Targets</span>
+</a>
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" id="open-more-menu" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">more_horiz</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+</button>
+</nav>
+</div>
+
+</body></html>

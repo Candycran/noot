@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Initial Setup Wizard — Noot Financial OS</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+
+<link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/preview.js"></script><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="bg-background text-on-background font-body antialiased" data-preview-variant="desktop"><div class="noot-preview-notice" role="note"><strong>Development preview · Fictional sample data</strong><span>Design reference only. No account, financial records, payments or security operations are active.</span><nav aria-label="Preview pages"><a href="/">Dashboard</a> · <a href="/preview/profile/">Profile</a> · <a href="/preview/auth/">Authentication</a> · <a href="/preview/setup/">Setup</a></nav></div>
+<div class="flex flex-col bg-background text-on-background min-h-screen" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Onboarding Top Bar -->
+<header class="h-16 px-8 bg-surface border-b border-outline flex items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<img alt="noot" class="h-9 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
+<span aria-hidden="true" class="h-5 w-px bg-outline"></span>
+<span class="font-label text-label-lg text-on-surface-muted" data-design-text-token="label-lg">Initial Setup</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-3 py-1.5 rounded bg-surface-elevated border border-outline font-mono text-mono-sm text-on-surface tabular-nums" id="step-indicator-badge">Step 1 of 3</span>
+<a class="inline-flex items-center justify-center min-h-10 px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" data-preview-link="true" href="/">
+<span data-design-text-token="label-sm">Skip for now</span>
+</a>
+</div>
+</header>
+<!-- Centered Wizard Content -->
+<main class="flex-1 p-8 flex items-center justify-center">
+<div class="w-full max-w-2xl bg-surface border border-outline rounded-lg p-8 flex flex-col gap-6">
+<!-- Step Progress Bar -->
+<div class="grid grid-cols-3 gap-2">
+<button class="text-left flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" data-step-jump="1" disabled="" title="Visual preview only; operation not implemented." type="button">
+<div class="h-1.5 w-full rounded-full bg-primary" id="bar-step-1"></div>
+<span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">1. Currency &amp; Profile</span>
+</button>
+<button class="text-left flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" data-step-jump="2" disabled="" title="Visual preview only; operation not implemented." type="button">
+<div class="h-1.5 w-full rounded-full bg-outline" id="bar-step-2"></div>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">2. Allocation Rules</span>
+</button>
+<button class="text-left flex flex-col gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" data-step-jump="3" disabled="" title="Visual preview only; operation not implemented." type="button">
+<div class="h-1.5 w-full rounded-full bg-outline" id="bar-step-3"></div>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">3. Priorities &amp; Legal</span>
+</button>
+</div>
+<!-- Step 1: Currency & Income Profile -->
+<section class="flex flex-col gap-5" id="wizard-step-1">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Configure your base currency</h1>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Every win you record in USD, USDC, or ETH will normalize to your base currency for allocation.</p>
+</div>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Base reporting currency</span>
+<select autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="">
+<option selected="">NGN — Nigerian Naira (₦)</option>
+<option>USD — US Dollar ($)</option>
+<option>GBP — British Pound (£)</option>
+</select>
+</label>
+<div class="flex flex-col gap-2">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Payout currencies you receive</span>
+<div class="grid grid-cols-4 gap-2">
+<span class="min-h-10 px-3 py-2 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">NGN</span>
+<span class="min-h-10 px-3 py-2 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">USD</span>
+<span class="min-h-10 px-3 py-2 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">USDC</span>
+<span class="min-h-10 px-3 py-2 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">ETH</span>
+</div>
+</div>
+</section>
+<!-- Step 2: Allocation Rules (100%) -->
+<section class="hidden flex flex-col gap-5" id="wizard-step-2">
+<div class="flex items-start justify-between gap-4">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Set your default win split</h1>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Your allocation rules must total exactly 100% before saving.</p>
+</div>
+<span class="px-3 py-1.5 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm tabular-nums whitespace-nowrap" id="wizard-alloc-total">Total: 100%</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="p-4 rounded-lg bg-surface-muted border border-outline flex flex-col gap-2">
+<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Living Expenses</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface border border-outline px-3 py-2 font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" data-wizard-pct="" disabled="" max="100" min="0" type="number" value="40"/>
+</label>
+<label class="p-4 rounded-lg bg-surface-muted border border-outline flex flex-col gap-2">
+<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Crypto Reinvestment</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface border border-outline px-3 py-2 font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" data-wizard-pct="" disabled="" max="100" min="0" type="number" value="30"/>
+</label>
+<label class="p-4 rounded-lg bg-surface-muted border border-outline flex flex-col gap-2">
+<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Debt Repayment</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface border border-outline px-3 py-2 font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" data-wizard-pct="" disabled="" max="100" min="0" type="number" value="15"/>
+</label>
+<label class="p-4 rounded-lg bg-surface-muted border border-outline flex flex-col gap-2">
+<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Emergency &amp; Rent</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface border border-outline px-3 py-2 font-mono text-mono-sm text-on-surface tabular-nums focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" data-wizard-pct="" disabled="" max="100" min="0" type="number" value="15"/>
+</label>
+</div>
+</section>
+<!-- Step 3: Priorities & Terms / Privacy Policy -->
+<section class="hidden flex flex-col gap-5" id="wizard-step-3">
+<div>
+<h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Confirm priorities &amp; legal terms</h1>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Review your funding order and accept Noot's Terms of Service and Privacy Policy.</p>
+</div>
+<div class="flex flex-col gap-2">
+<div class="p-3 rounded bg-surface-muted border border-outline flex items-center justify-between">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md"><strong class="font-mono text-primary mr-2">#1</strong>Annual Rent Reserve</span>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">₦75,000/mo</span>
+</div>
+<div class="p-3 rounded bg-surface-muted border border-outline flex items-center justify-between">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md"><strong class="font-mono text-primary mr-2">#2</strong>Debt Repayment (Rolling)</span>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">15% allocation</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-muted border border-outline flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Terms of Service &amp; Privacy Policy</span>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+                Noot is a non-custodial financial operating system. Allocation updates apply forward-only to new wins, and your financial logs remain private and exportable.
+              </p>
+</div>
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input autocomplete="off" checked="" class="mt-0.5 rounded bg-surface border-outline text-primary focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary" disabled="" id="setup-legal-check" type="checkbox"/>
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">I have read and accept the Terms of Service and Privacy Policy.</span>
+</label>
+</div>
+</section>
+<!-- Wizard Footer Controls -->
+<div class="pt-4 border-t border-outline flex items-center justify-between gap-4">
+<button class="hidden min-h-[44px] px-5 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg hover:border-outline-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="wizard-prev" type="button">
+<span data-design-text-token="label-lg">Previous</span>
+</button>
+<div class="ml-auto flex items-center gap-3">
+<button class="min-h-[44px] px-6 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="wizard-next" type="button">
+<span data-design-text-token="label-lg">Continue to Allocations</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>

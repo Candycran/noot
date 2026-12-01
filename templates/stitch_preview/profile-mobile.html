@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile — Noot Mobile</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+
+<link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/preview.js"></script><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="bg-background text-on-background font-body antialiased" data-preview-variant="mobile"><div class="noot-preview-notice" role="note"><strong>Development preview · Fictional sample data</strong><span>Design reference only. No account, financial records, payments or security operations are active.</span><nav aria-label="Preview pages"><a href="/">Dashboard</a> · <a href="/preview/profile/">Profile</a> · <a href="/preview/auth/">Authentication</a> · <a href="/preview/setup/">Setup</a></nav></div>
+<div class="flex flex-col bg-background text-on-background pb-24 min-h-screen" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Compact Mobile Header (56px) -->
+<header class="sticky top-0 z-20 h-14 px-4 bg-surface border-b border-outline flex items-center justify-between gap-2">
+<a class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded overflow-hidden shrink-0" data-preview-link="true" href="/">
+<img alt="noot" class="h-8 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
+</a>
+<button class="inline-flex items-center justify-center min-h-9 px-3.5 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" id="save-profile-mobile" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-sm">Save</span>
+</button>
+</header>
+<!-- Stacked Content -->
+<main class="flex-1 px-4 pt-4 flex flex-col gap-4">
+<section class="flex items-center gap-3.5">
+<div class="w-12 h-12 rounded-full bg-primary-container border border-primary flex items-center justify-center shrink-0">
+<span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">TA</span>
+</div>
+<div class="min-w-0">
+<h1 class="font-headline text-headline-lg-mobile text-on-surface truncate" data-design-text-token="headline-lg-mobile">Tunde Adeyemi</h1>
+<p class="font-label text-label-sm text-on-surface-muted truncate" data-design-text-token="label-sm">@tundeadeyemi · Verified Account</p>
+</div>
+</section>
+<!-- Save Toast -->
+<div class="hidden p-3 rounded-lg bg-primary-container border border-primary flex items-center gap-2" id="mobile-profile-toast" role="status">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-on-primary-container">check_circle</span>
+<span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Profile saved.</span>
+</div>
+<!-- Personal Details -->
+<article class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Personal Details</h2>
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Full Name</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="text" value="Tunde Adeyemi"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Handle</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="text" value="@tundeadeyemi"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Email Address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="email" value="tunde.adeyemi@noot.app"/>
+</label>
+</article>
+<!-- Income Archetypes -->
+<article class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Income Archetypes</h2>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded bg-primary-container border border-primary text-on-primary-container font-label text-label-sm">
+<span data-design-text-token="label-sm">Freelancer</span>
+</span>
+<span class="px-3 py-1.5 rounded bg-primary-container border border-primary text-on-primary-container font-label text-label-sm">
+<span data-design-text-token="label-sm">Web3 Developer</span>
+</span>
+<span class="px-3 py-1.5 rounded bg-primary-container border border-primary text-on-primary-container font-label text-label-sm">
+<span data-design-text-token="label-sm">Crypto Trader</span>
+</span>
+<span class="px-3 py-1.5 rounded bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm">
+<span data-design-text-token="label-sm">Bounty Hunter</span>
+</span>
+</div>
+</article>
+<!-- Security & 2FA -->
+<article class="bg-surface border border-outline rounded-lg p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Security</h2>
+<span class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-sm">
+<span data-design-text-token="label-sm">2FA Active</span>
+</span>
+</div>
+<div class="p-3 rounded bg-surface-muted border border-outline flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">MacBook Pro · Chrome</p>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Lagos, NG · Active now</p>
+</div>
+<span class="font-label text-label-sm text-primary shrink-0" data-design-text-token="label-sm">Current</span>
+</div>
+<div class="p-3 rounded bg-surface-muted border border-outline flex items-center justify-between gap-2">
+<div class="min-w-0">
+<p class="font-body text-body-md text-on-surface truncate" data-design-text-token="body-md">iPhone 15 · Safari</p>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Lagos, NG · 2h ago</p>
+</div>
+<button class="min-h-9 px-2.5 py-1 rounded bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm shrink-0" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-sm">Sign Out</span>
+</button>
+</div>
+</article>
+</main>
+<!-- More Menu Drawer -->
+<div aria-label="More navigation" aria-modal="true" class="hidden fixed inset-0 z-30 bg-background/80 flex items-end" id="more-menu-drawer" role="dialog">
+<div class="w-full bg-surface border-t border-outline rounded-t-lg p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between pb-2 border-b border-outline">
+<span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">More Sections</span>
+<button aria-label="Close more menu" class="w-11 h-11 inline-flex items-center justify-center rounded text-on-surface-muted hover:text-on-surface" id="close-more-menu" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/budgets/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary">donut_small</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Budgets &amp; Allocations</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/bills/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-warning">event_repeat</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Recurring Bills</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/capital/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-secondary">token</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Web3 Capital</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/reports/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-savings">bar_chart</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Analytics &amp; Reports</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded bg-surface-elevated text-primary" data-preview-link="true" href="/preview/profile/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">person</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Profile</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] px-3 py-2 rounded text-on-surface hover:bg-surface-elevated" data-preview-link="true" href="/preview/settings/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-muted">settings</span>
+<span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
+</a>
+</div>
+</div>
+<!-- Fixed Mobile Bottom Navigation -->
+<nav aria-label="Mobile primary" class="fixed bottom-0 inset-x-0 z-20 h-16 bg-surface border-t border-outline grid grid-cols-5">
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/preview/income/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">south_west</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Income</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/preview/expenses/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">north_east</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Expenses</span>
+</a>
+<a class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" data-preview-link="true" href="/preview/targets/">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">flag</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">Targets</span>
+</a>
+<button aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-primary min-h-[44px]" id="open-more-menu" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">more_horiz</span>
+<span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+</button>
+</nav>
+</div>
+
+</body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Authentication — Noot Mobile</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+
+<link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/preview.js"></script><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="bg-background text-on-background font-body antialiased" data-preview-variant="mobile"><div class="noot-preview-notice" role="note"><strong>Development preview · Fictional sample data</strong><span>Design reference only. No account, financial records, payments or security operations are active.</span><nav aria-label="Preview pages"><a href="/">Dashboard</a> · <a href="/preview/profile/">Profile</a> · <a href="/preview/auth/">Authentication</a> · <a href="/preview/setup/">Setup</a></nav></div>
+<div class="flex flex-col justify-between gap-6 px-4 py-8 bg-background text-on-background min-h-screen" data-stitch-vh="min-h-[884px]===min-h-screen">
+<header class="flex flex-col items-center gap-3 text-center pt-2">
+<img alt="noot" class="h-9 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
+<div>
+<h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Every win has a purpose.</h1>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Give every amount you actually earn a job.</p>
+</div>
+</header>
+<main class="w-full max-w-md mx-auto bg-surface border border-outline rounded-lg p-5 flex flex-col gap-5">
+<div aria-label="Authentication mode" class="grid grid-cols-2 gap-1.5 p-1 rounded bg-surface-muted border border-outline" role="tablist">
+<button aria-selected="true" class="min-h-10 px-3 py-2 rounded bg-surface-elevated border border-outline-strong text-on-surface font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="m-tab-signin" role="tab" type="button">
+<span data-design-text-token="label-sm">Sign In</span>
+</button>
+<button aria-selected="false" class="min-h-10 px-3 py-2 rounded text-on-surface-muted font-label text-label-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="m-tab-signup" role="tab" type="button">
+<span data-design-text-token="label-sm">Create Account</span>
+</button>
+</div>
+<!-- Sign In -->
+<form action="#" autocomplete="off" class="flex flex-col gap-3.5" id="m-panel-signin" method="post" novalidate="">
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Email Address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="email" value="tunde.adeyemi@noot.app"/>
+</label>
+<label class="flex flex-col gap-1">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Password</span>
+<button class="font-label text-label-sm text-primary" id="m-open-reset" type="button">
+<span data-design-text-token="label-sm">Forgot password?</span>
+</button>
+</div>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="password" value="••••••••••••"/>
+</label>
+<button class="min-h-[44px] w-full px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Sign In to Noot</span>
+</button>
+</form>
+<!-- Sign Up -->
+<form action="#" autocomplete="off" class="hidden flex flex-col gap-3.5" id="m-panel-signup" method="post" novalidate="">
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Full Name</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" placeholder="Tunde Adeyemi" type="text"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Email Address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" placeholder="you@domain.com" type="email"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Password</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" placeholder="Minimum 10 characters" type="password"/>
+</label>
+<label class="flex items-start gap-2.5">
+<input autocomplete="off" checked="" class="mt-0.5 rounded bg-surface-muted border-outline text-primary focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary" disabled="" type="checkbox"/>
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">
+            I agree to the <span class="text-primary">Terms of Service</span> and <span class="text-primary">Privacy Policy</span>.
+          </span>
+</label>
+<button class="min-h-[44px] w-full px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Create Account</span>
+</button>
+</form>
+<!-- Forgot Password -->
+<form action="#" autocomplete="off" class="hidden flex flex-col gap-3.5" id="m-panel-reset" method="post" novalidate="">
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Email Address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="email" value="tunde.adeyemi@noot.app"/>
+</label>
+<button class="min-h-[44px] w-full px-4 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Send Reset Link</span>
+</button>
+<button class="min-h-10 w-full px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-sm" id="m-back-signin" type="button">
+<span data-design-text-token="label-sm">Back to Sign In</span>
+</button>
+</form>
+</main>
+<footer class="text-center">
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Noot Financial OS · Version 1.0</p>
+</footer>
+</div>
+
+</body></html>

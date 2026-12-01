@@ -1,25 +1,26 @@
 from django.conf import settings
-from django.http import Http404
-from django.shortcuts import render
+from django.http import Http404, HttpResponse
 from django.views.decorators.http import require_safe
 
-SECTIONS = (
-    ('dashboard', 'Dashboard', 'Home'), ('income', 'Income Log', 'Income'),
-    ('expenses', 'Expense Log', 'Expenses'), ('budgets', 'Budgets & Allocations', 'Budgets'),
-    ('targets', 'Targets & Goals', 'Targets'), ('bills', 'Recurring Bills', 'Bills'),
-    ('capital', 'Web3 Capital', 'Capital'), ('reports', 'Analytics & Reports', 'Reports'),
-    ('settings', 'Settings', 'Settings'), ('profile', 'Profile', 'Profile'),
-)
+SECTIONS = frozenset(('dashboard', 'income', 'expenses', 'budgets', 'targets',
+                      'bills', 'capital', 'reports', 'settings', 'profile', 'auth', 'setup'))
 
 @require_safe
 def preview(request, section='dashboard'):
-    if not (settings.DEBUG and settings.NOOT_ENABLE_PREVIEW):
+    if not (settings.DEBUG and settings.NOOT_ENABLE_PREVIEW) or section not in SECTIONS:
         raise Http404
-    nav = [{'key': key, 'label': label, 'short': short} for key, label, short in SECTIONS]
-    active = next((item for item in nav if item['key'] == section), None)
-    if active is None:
-        raise Http404
-    return render(request, 'dashboard/preview.html', {'nav': nav, 'active': active,
-        'mobile_primary': [item for item in nav if item['key'] in ('dashboard','income','expenses','targets')],
-        'mobile_secondary': [item for item in nav if item['key'] not in ('dashboard','income','expenses','targets')],
-        'metrics': ('Recorded income', 'Recorded expenses', 'Outstanding debt', 'Emergency savings', 'Rent reserve', 'Web3 capital')})
+    variant = request.GET.get('layout')
+    if variant not in ('desktop', 'mobile'):
+        agent = request.headers.get('User-Agent', '').lower()
+        variant = 'mobile' if any(token in agent for token in ('mobile', 'android', 'iphone', 'ipad')) else 'desktop'
+    source = settings.BASE_DIR / 'templates' / 'stitch_preview' / f'{section}-{variant}.html'
+    # Read an allowlisted static prototype, never interpolate user/account data into it.
+    response = HttpResponse(source.read_text(encoding='utf-8'), content_type='text/html; charset=utf-8')
+    response['Content-Security-Policy'] = (
+        "default-src 'none'; style-src 'self' https://fonts.googleapis.com; "
+        "script-src 'self'; img-src 'self'; font-src 'self' https://fonts.gstatic.com; "
+        "connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    )
+    response['Referrer-Policy'] = 'no-referrer'
+    response['Cache-Control'] = 'no-store'
+    return response

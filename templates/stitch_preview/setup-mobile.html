@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Initial Setup Wizard — Noot Mobile</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+
+<link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/preview.js"></script><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="bg-background text-on-background font-body antialiased" data-preview-variant="mobile"><div class="noot-preview-notice" role="note"><strong>Development preview · Fictional sample data</strong><span>Design reference only. No account, financial records, payments or security operations are active.</span><nav aria-label="Preview pages"><a href="/">Dashboard</a> · <a href="/preview/profile/">Profile</a> · <a href="/preview/auth/">Authentication</a> · <a href="/preview/setup/">Setup</a></nav></div>
+<div class="flex flex-col bg-background text-on-background min-h-screen" data-stitch-vh="min-h-[884px]===min-h-screen">
+<!-- Compact Onboarding Header -->
+<header class="h-14 px-4 bg-surface border-b border-outline flex items-center justify-between gap-2">
+<img alt="noot" class="h-8 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
+<div class="flex items-center gap-2">
+<span class="px-2.5 py-1 rounded bg-surface-elevated border border-outline font-mono text-mono-sm text-on-surface tabular-nums" id="m-step-badge">1 / 3</span>
+<a class="font-label text-label-sm text-on-surface-muted px-2 py-1" data-preview-link="true" href="/">Skip</a>
+</div>
+</header>
+<main class="flex-1 px-4 py-5 flex flex-col justify-between gap-6">
+<div class="flex flex-col gap-5">
+<!-- 3-Segment Progress -->
+<div class="grid grid-cols-3 gap-1.5">
+<div class="h-1.5 rounded-full bg-primary" id="m-bar-1"></div>
+<div class="h-1.5 rounded-full bg-outline" id="m-bar-2"></div>
+<div class="h-1.5 rounded-full bg-outline" id="m-bar-3"></div>
+</div>
+<!-- Step 1 -->
+<section class="flex flex-col gap-4" id="m-step-1">
+<div>
+<h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Base Currency</h1>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">All payouts normalize to your base currency.</p>
+</div>
+<label class="flex flex-col gap-1">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Base Currency</span>
+<select autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="">
+<option selected="">NGN — Nigerian Naira (₦)</option>
+<option>USD — US Dollar ($)</option>
+</select>
+</label>
+<div class="flex flex-col gap-2">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Enabled Payout Currencies</span>
+<div class="grid grid-cols-4 gap-2">
+<span class="min-h-10 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">NGN</span>
+<span class="min-h-10 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">USD</span>
+<span class="min-h-10 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">USDC</span>
+<span class="min-h-10 rounded bg-primary-container border border-primary text-on-primary-container font-mono text-mono-sm flex items-center justify-center">ETH</span>
+</div>
+</div>
+</section>
+<!-- Step 2 -->
+<section class="hidden flex flex-col gap-3.5" id="m-step-2">
+<div class="flex items-center justify-between gap-2">
+<h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Win Split</h1>
+<span class="px-2.5 py-1 rounded bg-primary-container text-on-primary-container font-mono text-mono-sm tabular-nums">100%</span>
+</div>
+<div class="flex flex-col gap-2.5">
+<div class="p-3 rounded bg-surface border border-outline flex items-center justify-between">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Living Expenses</span>
+<span class="font-mono text-mono-sm text-primary tabular-nums">40%</span>
+</div>
+<div class="p-3 rounded bg-surface border border-outline flex items-center justify-between">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Crypto Reinvestment</span>
+<span class="font-mono text-mono-sm text-on-secondary-container tabular-nums">30%</span>
+</div>
+<div class="p-3 rounded bg-surface border border-outline flex items-center justify-between">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Debt Repayment</span>
+<span class="font-mono text-mono-sm text-on-surface tabular-nums">15%</span>
+</div>
+<div class="p-3 rounded bg-surface border border-outline flex items-center justify-between">
+<span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Emergency &amp; Rent</span>
+<span class="font-mono text-mono-sm text-savings tabular-nums">15%</span>
+</div>
+</div>
+</section>
+<!-- Step 3 -->
+<section class="hidden flex flex-col gap-3.5" id="m-step-3">
+<div>
+<h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">Legal Consent</h1>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Review and accept to launch your workspace.</p>
+</div>
+<div class="p-3.5 rounded-lg bg-surface border border-outline flex flex-col gap-3">
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              Noot is non-custodial. Rule changes apply forward-only to future wins, and your data remains private.
+            </p>
+<label class="flex items-start gap-2.5">
+<input autocomplete="off" checked="" class="mt-0.5 rounded bg-surface-muted border-outline text-primary focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary" disabled="" type="checkbox"/>
+<span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">I accept the Terms of Service and Privacy Policy.</span>
+</label>
+</div>
+</section>
+</div>
+<!-- Bottom Action Bar -->
+<div class="flex items-center gap-3 pt-4 border-t border-outline">
+<button class="hidden min-h-[44px] px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg" id="m-prev" type="button">
+<span data-design-text-token="label-lg">Back</span>
+</button>
+<button class="flex-1 min-h-[44px] px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg" id="m-next" type="button">
+<span data-design-text-token="label-lg">Continue</span>
+</button>
+</div>
+</main>
+</div>
+
+</body></html>

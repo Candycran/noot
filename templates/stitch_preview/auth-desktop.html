@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Authentication — Noot Financial OS</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
+
+<link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/preview.js"></script><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/></head>
+<body class="bg-background text-on-background font-body antialiased" data-preview-variant="desktop"><div class="noot-preview-notice" role="note"><strong>Development preview · Fictional sample data</strong><span>Design reference only. No account, financial records, payments or security operations are active.</span><nav aria-label="Preview pages"><a href="/">Dashboard</a> · <a href="/preview/profile/">Profile</a> · <a href="/preview/auth/">Authentication</a> · <a href="/preview/setup/">Setup</a></nav></div>
+<div class="grid grid-cols-1 lg:grid-cols-12 bg-background text-on-background min-h-screen" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Left Brand & Operating Principle Column -->
+<aside class="lg:col-span-5 bg-surface border-r border-outline p-12 flex flex-col justify-between gap-8">
+<div>
+<img alt="noot" class="h-10 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
+</div>
+<div class="flex flex-col gap-6 max-w-md">
+<div class="flex flex-col gap-3">
+<p class="font-label text-label-sm text-primary uppercase tracking-wider" data-design-text-token="label-sm">Financial Operating System</p>
+<h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Every win has a purpose.</h1>
+<p class="font-body text-body-lg text-on-surface-muted text-pretty" data-design-text-token="body-lg">
+            Don't budget what you hope to earn. Give every amount you actually earn a job—automatically routed to living expenses, targets, debt repayment, and Web3 capital.
+          </p>
+</div>
+<div class="p-4 rounded-lg bg-surface-muted border border-outline flex flex-col gap-3">
+<div class="flex items-center justify-between gap-2">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Example Win Routing</span>
+<span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+₦1,200,000</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="p-2.5 rounded bg-surface border border-outline flex items-center justify-between">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Living (40%)</span>
+<span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">₦480k</span>
+</div>
+<div class="p-2.5 rounded bg-surface border border-outline flex items-center justify-between">
+<span class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Web3 (30%)</span>
+<span class="font-mono text-mono-sm text-on-secondary-container tabular-nums" data-design-text-token="mono-sm">₦360k</span>
+</div>
+</div>
+</div>
+</div>
+<p class="font-label text-label-sm text-on-surface-muted" data-design-text-token="label-sm">Noot Version 1.0 · Irregular Income OS</p>
+</aside>
+<!-- Right Auth Card Column -->
+<main class="lg:col-span-7 p-8 flex items-center justify-center">
+<div class="w-full max-w-md bg-surface border border-outline rounded-lg p-8 flex flex-col gap-6">
+<!-- Auth Mode Switcher -->
+<div aria-label="Authentication mode" class="grid grid-cols-2 gap-2 p-1 rounded bg-surface-muted border border-outline" role="tablist">
+<button aria-selected="true" class="min-h-10 px-4 py-2 rounded bg-surface-elevated border border-outline-strong text-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="tab-signin" role="tab" type="button">
+<span data-design-text-token="label-lg">Sign In</span>
+</button>
+<button aria-selected="false" class="min-h-10 px-4 py-2 rounded text-on-surface-muted hover:text-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="tab-signup" role="tab" type="button">
+<span data-design-text-token="label-lg">Create Account</span>
+</button>
+</div>
+<!-- Sign In Form -->
+<form action="#" autocomplete="off" class="flex flex-col gap-4" id="panel-signin" method="post" novalidate="">
+<div>
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Welcome back</h2>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Sign in to manage your wins and allocation rules.</p>
+</div>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="email" value="tunde.adeyemi@noot.app"/>
+</label>
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between gap-2">
+<label class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg" for="signin-password">Password</label>
+<button class="font-label text-label-sm text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" id="open-reset" type="button">
+<span data-design-text-token="label-sm">Forgot password?</span>
+</button>
+</div>
+<div class="relative">
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 pr-11 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" id="signin-password" type="password" value="••••••••••••"/>
+<button aria-label="Toggle password visibility" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 inline-flex items-center justify-center rounded text-on-surface-muted hover:text-on-surface" data-toggle-pw="signin-password" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</div>
+<button class="min-h-[44px] w-full px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Sign In to Noot</span>
+</button>
+</form>
+<!-- Sign Up Form -->
+<form action="#" autocomplete="off" class="hidden flex flex-col gap-4" id="panel-signup" method="post" novalidate="">
+<div>
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Create your Noot OS</h2>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Set up your account to start routing irregular income.</p>
+</div>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full name</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" placeholder="Tunde Adeyemi" type="text"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" placeholder="you@domain.com" type="email"/>
+</label>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" placeholder="Minimum 10 characters" type="password"/>
+</label>
+<label class="flex items-start gap-2.5 cursor-pointer">
+<input autocomplete="off" checked="" class="mt-0.5 rounded bg-surface-muted border-outline text-primary focus:ring-primary focus-visible:ring-2 focus-visible:ring-primary" disabled="" id="signup-legal-check" type="checkbox"/>
+<span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              I agree to the
+              <button class="text-primary hover:underline font-label text-label-lg" data-open-legal="terms" disabled="" title="Visual preview only; operation not implemented." type="button">Terms of Service</button>
+              and
+              <button class="text-primary hover:underline font-label text-label-lg" data-open-legal="privacy" disabled="" title="Visual preview only; operation not implemented." type="button">Privacy Policy</button>.
+            </span>
+</label>
+<p class="hidden font-label text-label-sm text-error" id="signup-legal-error">Please accept the Terms of Service and Privacy Policy to continue.</p>
+<button class="min-h-[44px] w-full px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Create Account</span>
+</button>
+</form>
+<!-- Forgot Password Panel -->
+<form action="#" autocomplete="off" class="hidden flex flex-col gap-4" id="panel-reset" method="post" novalidate="">
+<div>
+<h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reset password</h2>
+<p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Enter your email and we will send a secure reset link.</p>
+</div>
+<label class="flex flex-col gap-1.5">
+<span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email address</span>
+<input autocomplete="off" class="min-h-[44px] w-full rounded-input bg-surface-muted border border-outline px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" disabled="" type="email" value="tunde.adeyemi@noot.app"/>
+</label>
+<div class="hidden p-3 rounded bg-primary-container border border-primary font-body text-body-md text-on-primary-container" id="reset-sent-msg">
+            Reset instructions sent. Check your inbox.
+          </div>
+<button class="min-h-[44px] w-full px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" disabled="" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Send Reset Link</span>
+</button>
+<button class="min-h-10 w-full px-4 py-2 rounded bg-surface-elevated border border-outline text-on-surface font-label text-label-lg hover:border-outline-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="back-to-signin" type="button">
+<span data-design-text-token="label-lg">Back to Sign In</span>
+</button>
+</form>
+</div>
+</main>
+</div>
+<!-- Legal Modal (Terms of Service & Privacy Policy) -->
+<div aria-labelledby="legal-modal-title" aria-modal="true" class="hidden fixed inset-0 z-30 bg-background/80 flex items-center justify-center p-6" id="legal-modal" role="dialog">
+<div class="w-full max-w-lg bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between gap-4 border-b border-outline pb-3">
+<h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md" id="legal-modal-title">Terms of Service</h3>
+<button aria-label="Close legal document" class="w-9 h-9 inline-flex items-center justify-center rounded bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface" disabled="" id="close-legal-modal" title="Visual preview only; operation not implemented." type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="font-body text-body-md text-on-surface-muted flex flex-col gap-3" id="legal-modal-body">
+<p>Noot is a personal financial operating system for tracking and allocating your recorded income. Noot does not custody funds, execute trades, or connect directly to external wallets or banks.</p>
+<p>Allocation rule changes apply strictly to future income transactions. Your historical financial logs remain immutable.</p>
+</div>
+<div class="flex justify-end pt-2">
+<button class="min-h-10 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-on-primary-container" disabled="" id="accept-legal-modal" title="Visual preview only; operation not implemented." type="button">
+<span data-design-text-token="label-lg">Acknowledge</span>
+</button>
+</div>
+</div>
+</div>
+
+</body></html>

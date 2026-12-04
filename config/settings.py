@@ -71,3 +71,32 @@ SECURE_HSTS_SECONDS = 31536000 if not DEBUG else 0
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_HSTS_PRELOAD = False
 X_FRAME_OPTIONS = 'DENY'
+
+# Day 6 authentication. Public registration is closed by default outside DEBUG.
+if 'finance' not in INSTALLED_APPS:
+    INSTALLED_APPS.append('finance')
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'dashboard'
+LOGOUT_REDIRECT_URL = 'login'
+SESSION_COOKIE_AGE = 43200
+PASSWORD_RESET_TIMEOUT = 3600
+for validator in AUTH_PASSWORD_VALIDATORS:
+    if validator['NAME'].endswith('MinimumLengthValidator'):
+        validator['OPTIONS'] = {'min_length': 10}
+NOOT_ALLOW_REGISTRATION = flag('NOOT_ALLOW_REGISTRATION', 'True' if DEBUG else 'False')
+NOOT_PUBLIC_ORIGIN = os.getenv('NOOT_PUBLIC_ORIGIN','').rstrip('/')
+EMAIL_BACKEND = ('django.core.mail.backends.console.EmailBackend' if DEBUG else 'django.core.mail.backends.smtp.EmailBackend')
+EMAIL_HOST = os.getenv('NOOT_EMAIL_HOST','')
+EMAIL_PORT = int(os.getenv('NOOT_EMAIL_PORT','587'))
+EMAIL_HOST_USER = os.getenv('NOOT_EMAIL_USER','')
+EMAIL_HOST_PASSWORD = os.getenv('NOOT_EMAIL_PASSWORD','')
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 10
+DEFAULT_FROM_EMAIL = os.getenv('NOOT_FROM_EMAIL','no-reply@localhost')
+if not DEBUG:
+    from urllib.parse import urlsplit
+    origin = urlsplit(NOOT_PUBLIC_ORIGIN)
+    if origin.scheme != 'https' or not origin.hostname or origin.hostname not in ALLOWED_HOSTS or origin.path or origin.query or origin.fragment or origin.username or origin.password:
+        raise ImproperlyConfigured('Set NOOT_PUBLIC_ORIGIN to the canonical HTTPS application origin.')
+    if not EMAIL_HOST or not EMAIL_HOST_USER or not EMAIL_HOST_PASSWORD or not os.getenv('NOOT_FROM_EMAIL'):
+        raise ImproperlyConfigured('Configure authenticated SMTP before production startup.')

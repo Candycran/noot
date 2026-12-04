@@ -1,0 +1,6 @@
+<div class="flex flex-col gap-2">
+<label for="{{ field.id_for_label }}" class="font-label text-label-lg text-on-surface">{{ field.label }}</label>
+{{ field }}
+{% if field.help_text %}<div class="text-on-surface-muted text-body-sm" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</div>{% endif %}
+{% if field.errors %}<div role="alert" class="noot-live-error" id="{{ field.auto_id }}_error">{{ field.errors }}</div>{% endif %}
+</div>

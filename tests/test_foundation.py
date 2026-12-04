@@ -19,7 +19,7 @@ def test_custom_user_normalizes_and_hashes_password():
 def test_preview_navigation_and_labelled_fictional_data(client, settings):
     settings.DEBUG = True
     settings.NOOT_ENABLE_PREVIEW = True
-    response = client.get(reverse('dashboard'))
+    response = client.get(reverse('preview-section',args=['dashboard']))
     assert response.status_code == 200
     assert b'Development preview' in response.content
     assert b'Fictional sample data' in response.content
@@ -36,13 +36,13 @@ def test_preview_navigation_and_labelled_fictional_data(client, settings):
             assert page.status_code == 200
             assert f'data-preview-variant="{layout}"'.encode() in page.content
             assert b'Fictional sample data' in page.content
-    mobile_dashboard = client.get(reverse('dashboard'), {'layout': 'mobile'})
+    mobile_dashboard = client.get(reverse('preview-section',args=['dashboard']), {'layout': 'mobile'})
     assert b'data-preview-variant="mobile"' in mobile_dashboard.content
     assert client.get(reverse('preview-section', args=['unknown'])).status_code == 404
-    assert client.post(reverse('dashboard')).status_code == 405
+    assert client.post(reverse('preview-section',args=['dashboard'])).status_code == 405
 
 @pytest.mark.django_db
 def test_preview_unavailable_in_production(client, settings):
     settings.DEBUG = False
     settings.NOOT_ENABLE_PREVIEW = True
-    assert client.get(reverse('dashboard')).status_code == 404
+    assert client.get(reverse('preview-section',args=['dashboard'])).status_code == 404

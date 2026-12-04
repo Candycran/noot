@@ -42,3 +42,11 @@ class User(AbstractUser):
     def save(self, *args, **kwargs):
         self.email = UserManager.canonical_email(self.email)
         super().save(*args, **kwargs)
+
+
+class AuthThrottle(models.Model):
+    """Fixed-window request counters; keyed by a salted digest, not raw email/IP."""
+    key = models.CharField(max_length=64, primary_key=True)
+    window = models.PositiveBigIntegerField()
+    count = models.PositiveIntegerField(default=0)
+    expires_at = models.DateTimeField(db_index=True)

@@ -15,7 +15,7 @@ def preview(request, section='dashboard'):
         variant = 'mobile' if any(token in agent for token in ('mobile', 'android', 'iphone', 'ipad')) else 'desktop'
     source = settings.BASE_DIR / 'templates' / 'stitch_preview' / f'{section}-{variant}.html'
     # Read an allowlisted static prototype, never interpolate user/account data into it.
-    response = HttpResponse(source.read_text(encoding='utf-8'), content_type='text/html; charset=utf-8')
+    response = HttpResponse(source.read_text(encoding='utf-8').replace('href="/"', 'href="/preview/dashboard/"'), content_type='text/html; charset=utf-8')
     response['Content-Security-Policy'] = (
         "default-src 'none'; style-src 'self' https://fonts.googleapis.com; "
         "script-src 'self'; img-src 'self'; font-src 'self' https://fonts.gstatic.com; "
@@ -24,3 +24,21 @@ def preview(request, section='dashboard'):
     response['Referrer-Policy'] = 'no-referrer'
     response['Cache-Control'] = 'no-store'
     return response
+
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect
+from django.views.decorators.cache import never_cache
+from accounts.views import live_render
+from finance.models import FinancialProfile, Category, RuleShare
+
+TITLES={'dashboard':'Dashboard','income':'Income Log','expenses':'Expense Log','budgets':'Budgets & Allocations','targets':'Targets & Goals','bills':'Recurring Bills','capital':'Web3 Capital','reports':'Analytics & Reports','settings':'Settings','profile':'Profile'}
+
+@never_cache
+@login_required
+@require_safe
+def workspace(request, section='dashboard'):
+    if section not in TITLES: raise Http404
+    profile=FinancialProfile.objects.for_user(request.user).filter(setup_complete=True).first()
+    if not profile: return redirect('setup')
+    shares=RuleShare.objects.filter(rule_set=profile.active_rule_set, rule_set__user=request.user, category__user=request.user).select_related('category').order_by('tie_order')
+    return live_render(request,'workspace',{'section':section,'page_title':TITLES[section],'profile':profile,'shares':shares,'design_preview':settings.DEBUG and settings.NOOT_ENABLE_PREVIEW})

@@ -1,0 +1,14 @@
+/* Day 6: interactive fields use the approved Stitch tokens. */
+.noot-live-input{box-sizing:border-box;width:100%;min-height:44px;border-radius:8px;border:1px solid #69758a;background:#151b26;color:#f3f4f6;padding:10px 12px;font:inherit}
+.noot-live-input:focus,.noot-live-tab:focus-visible,.noot-live-primary:focus-visible{outline:2px solid #00f5a0;outline-offset:2px}
+.noot-live-primary,.noot-live-tab{min-height:44px;border-radius:8px;padding:10px 14px;font:600 14px 'Plus Jakarta Sans',sans-serif;display:inline-flex;justify-content:center;align-items:center;box-sizing:border-box;text-align:center;text-decoration:none;cursor:pointer;max-width:100%}
+.noot-live-primary{background:#00f5a0;color:#0b0e14;border:1px solid #00f5a0}.noot-live-primary:disabled{opacity:.5;cursor:not-allowed}
+.noot-live-tab{background:#151b26;color:#f3f4f6;border:1px solid #69758a}.noot-live-active{color:#00f5a0;border-color:#00f5a0}
+.noot-live-error,.errorlist{color:#ff5e7e;font-size:13px;overflow-wrap:anywhere}.noot-live-error ul,.errorlist{padding-left:1.25em;list-style:disc}
+.noot-live-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px}.noot-live-steps span{border-top:4px solid #69758a;padding-top:8px}.noot-live-steps .current{border-color:#00f5a0;color:#00f5a0}
+.noot-live-share{display:flex;gap:8px;align-items:end;padding:12px;background:#151b26;border:1px solid #232b3b;border-radius:8px}.noot-live-share>div{flex:1;min-width:0}.noot-live-share>span{padding:12px 0}.noot-live-check{display:flex;align-items:start;gap:10px}.noot-live-checkbox{width:20px;height:20px;flex:none;accent-color:#00f5a0}
+.noot-live-card{background:#151b26;border:1px solid #232b3b;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.noot-live-rule{display:flex;justify-content:space-between;gap:12px;padding:8px;border-bottom:1px solid #232b3b}
+.noot-live-empty-chart{border:18px solid #232b3b;border-radius:50%;width:140px;height:140px;display:grid;place-items:center;align-self:center;color:#8a94a6;font-size:12px;text-align:center}
+[hidden]{display:none!important}a[aria-current="page"]{color:#00f5a0}button:disabled{cursor:not-allowed}
+@media(max-width:480px){.noot-live-primary,.noot-live-tab{padding:8px;font-size:12px} .noot-live-card{padding:12px}}
+@media(max-width:480px){header .noot-live-tab{min-height:40px;white-space:nowrap}header img{max-width:88px}.noot-live-input{min-width:0}.noot-live-share{padding:8px}}

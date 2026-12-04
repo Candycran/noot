@@ -1,0 +1,26 @@
+<form method="post" action="?layout={{ layout }}" class="flex flex-col gap-6" id="live-setup">
+{% csrf_token %}
+{% if form.errors %}<div role="alert" class="noot-live-error">Please review the highlighted fields. {{ form.non_field_errors }}</div>{% endif %}
+<div class="noot-live-steps" aria-label="Setup progress"><span data-step-dot="1">1. Currency</span><span data-step-dot="2">2. Allocations</span><span data-step-dot="3">3. Priorities</span></div>
+<section class="flex flex-col gap-4" data-step="1">
+<h1 class="font-headline text-headline-lg text-on-surface">Configure your base currency</h1>
+<p class="text-on-surface-muted">All payouts will be recorded in your chosen reporting currency. Choose your local financial timezone.</p>
+{% include 'accounts/field.html' with field=form.base_currency %}
+{% include 'accounts/field.html' with field=form.timezone %}
+</section>
+<section class="flex flex-col gap-4" data-step="2">
+<h1 class="font-headline text-headline-lg text-on-surface">Set your default win split</h1>
+<p class="text-on-surface-muted">Give every win a purpose. All seven shares must total exactly 100%.</p>
+{% for field in shares %}<div class="noot-live-share">{% include 'accounts/field.html' %}<span aria-hidden="true">%</span></div>{% endfor %}
+<p id="live-total" role="status" aria-live="polite">Total must equal 100%.</p>
+</section>
+<section class="flex flex-col gap-4" data-step="3">
+<h1 class="font-headline text-headline-lg text-on-surface">Set redistribution priorities</h1>
+<p class="text-on-surface-muted">Choose the order in which available excess allocations will be redirected. Any remaining excess will be unallocated. No debt, rent or other targets are created automatically.</p>
+{% for field in priorities %}{% include 'accounts/field.html' %}{% endfor %}
+<div class="noot-live-check">{{ form.redirect_unused }}<label for="{{ form.redirect_unused.id_for_label }}">{{ form.redirect_unused.label }}</label></div>{{ form.redirect_unused.errors }}
+<p class="text-on-surface-muted">If you do not want to redirect unused debt or rent shares, set them to zero and adjust the other percentages. Existing debts, rent targets and opening balances will be configured when their financial workflows are implemented.</p>
+</section>
+<div class="flex gap-3"><button type="button" id="live-back" class="noot-live-tab" hidden>Back</button><button type="button" id="live-next" class="noot-live-primary" hidden>Continue</button><button type="submit" id="live-finish" class="noot-live-primary">Complete setup</button></div>
+</form>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit" class="noot-live-tab">Sign Out</button></form>

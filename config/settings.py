@@ -22,7 +22,7 @@ if not ALLOWED_HOSTS or '*' in ALLOWED_HOSTS or any(s.startswith('.') for s in A
 NOOT_ENABLE_PREVIEW = DEBUG and flag('NOOT_ENABLE_PREVIEW')
 INSTALLED_APPS = [
     'django.contrib.auth', 'django.contrib.contenttypes', 'django.contrib.sessions',
-    'django.contrib.messages', 'django.contrib.staticfiles', 'accounts', 'dashboard',
+    'django.contrib.messages', 'django.contrib.staticfiles', 'accounts', 'dashboard', 'finance',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

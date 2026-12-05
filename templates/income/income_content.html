@@ -1,0 +1,49 @@
+{% if receipt %}
+<section class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4 day8-panel" aria-label="Income receipt">
+  <header class="day8-heading"><div><h2 class="font-headline text-headline-md">Income receipt</h2><p class="text-on-surface-muted">{% if receipt.reversed %}Reversed transaction{% else %}Posted transaction{% endif %}</p></div><a class="noot-live-tab" href="{% url 'day8-income' %}?layout={{ layout }}">Back to Income Log</a></header>
+  <dl class="day8-details"><dt>Reference</dt><dd class="font-mono">{{ receipt.id }}</dd><dt>Date</dt><dd>{{ receipt.date|date:'j M Y' }}</dd><dt>Description</dt><dd>{{ receipt.description }}</dd><dt>Income source</dt><dd>{{ receipt.source }}{% if not receipt.source_snapshot %} <small>(current source label)</small>{% endif %}</dd><dt>Original amount</dt><dd class="font-mono">{{ receipt.original }}</dd><dt>Exchange rate</dt><dd class="font-mono">{{ receipt.rate }} {{ receipt.base }} per source unit</dd><dt>Converted amount</dt><dd class="font-mono text-primary">{{ receipt.converted }}</dd><dt>Rule version</dt><dd>{{ receipt.rule_version }}</dd>{% if receipt.notes %}<dt>Notes</dt><dd>{{ receipt.notes }}</dd>{% endif %}</dl>
+  <h3 class="font-headline text-headline-md">Recorded allocation trace</h3>
+  {% if not receipt.trace_reconciles %}<p class="day8-notice" role="status">A complete reconciled allocation trace is not available for this record. Do not use it as evidence of a successful allocation.</p>{% endif %}
+  {% for line in receipt.rows %}<div class="day8-rule"><div>{{ line.origin }} → {{ line.destination }}<small>{{ line.reason|capfirst }}</small></div><span class="font-mono">{{ line.amount }}</span></div>{% empty %}<p class="text-on-surface-muted">No allocation trace available.</p>{% endfor %}
+</section>
+{% else %}
+<section aria-label="Record a win and allocation preview" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start day8-grid"{% if income_bound %} data-income-preview{% endif %}>
+  <article class="lg:col-span-7 bg-surface border border-outline rounded-lg p-6 flex flex-col gap-5 day8-panel">
+    <header class="day8-heading border-b border-outline pb-4"><div><h2 class="font-headline text-headline-md">Record a Win</h2><p class="text-on-surface-muted">Give every amount you actually earn a job</p></div><span class="day8-preview-tag">Preview only</span></header>
+    <form id="record-win-form" action="{% url 'day8-income' %}?layout={{ layout }}" method="post" class="flex flex-col gap-4" autocomplete="off">
+      {% csrf_token %}<input type="hidden" name="action" value="preview">{{ form.request_key }}{{ form.revision }}
+      {{ form.non_field_errors }}{{ form.request_key.errors }}{{ form.revision.errors }}
+      <div class="day8-fields two">{% include 'income/field.html' with field=form.local_date %}{% include 'income/field.html' with field=form.source %}</div>
+      {% include 'income/field.html' with field=form.description %}
+      <div class="day8-fields three">{% include 'income/field.html' with field=form.currency %}{% include 'income/field.html' with field=form.quantity %}{% include 'income/field.html' with field=form.rate %}</div>
+      <div class="p-4 rounded-md bg-surface-muted border border-outline day8-converted"><div><p class="text-on-surface-muted">Converted Base Amount ({{ profile.base_currency }})</p>{% if preview %}<small>{{ preview.original }} × {{ preview.rate }}</small>{% else %}<small>Enter an amount and calculate the conversion.</small>{% endif %}</div><strong class="font-mono text-primary" aria-live="polite">{% if preview %}{{ preview.converted }}{% else %}Not calculated{% endif %}</strong></div>
+      {% include 'income/field.html' with field=form.notes %}
+      <div class="day8-heading"><a class="noot-live-tab" href="{% url 'day8-income' %}?layout={{ layout }}">Clear / new preview</a><button type="submit" class="noot-live-primary"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">calculate</span>Preview Win</button></div>
+    </form>
+    <p class="day8-notice">This is a calculation only. Nothing is recorded in your account until the allocation engine can commit the win and its allocations together.</p>
+  </article>
+  <div class="lg:col-span-5 flex flex-col gap-6 min-w-0">
+    <article class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4 day8-panel" id="allocation-preview-card">
+      <header><h2 class="font-headline text-headline-md">Projected Allocation</h2><p class="text-on-surface-muted">Initial split, before target checks and redistribution</p></header>
+      {% if preview %}
+      <p class="text-on-surface-muted">Rule version {{ preview.rule_version }} · {{ preview.converted }} · 100%</p>
+      <div>{% for row in preview.rows %}<div class="day8-rule"><span>{{ row.name }} ({{ row.percent }}%)</span><strong class="font-mono day8-role-{{ row.role }}">{{ profile.base_currency }} {{ row.amount }}</strong></div>{% for child in row.children %}<div class="day8-rule day8-child"><span>{{ child.name }} ({{ child.percent }}% of bucket)</span><span class="font-mono">{{ profile.base_currency }} {{ child.amount }}</span></div>{% endfor %}{% endfor %}</div>
+      <dl class="day8-details"><dt>Draft request reference</dt><dd class="font-mono">{{ preview.reference }}</dd></dl>
+      <p class="text-on-surface-muted">Preview reflects the submitted values. Calculate again after editing. This is not an allocation receipt and does not reflect target eligibility.</p>
+      {% else %}<p class="text-on-surface-muted">Preview a win to see the initial distribution under your saved rules.</p>{% endif %}
+      <div class="day8-notice"><span aria-hidden="true" class="material-symbols-outlined text-savings">info</span><p>Allocations are internal financial records only. Noot does not transfer cash or cryptocurrency between wallets.</p></div>
+      <button class="noot-live-primary" disabled type="button">Record Win (not yet enabled)</button>
+    </article>
+  </div>
+</section>
+<section aria-label="Income history" class="flex flex-col gap-4">
+  <div class="day8-heading"><div><h2 class="font-headline text-headline-md">Income History</h2><p class="text-on-surface-muted">{{ history_count }} matching posted win{{ history_count|pluralize }}. Unposted previews are excluded.</p></div>
+    <form action="{% url 'day8-income' %}" method="get" class="day8-filter"><input type="hidden" name="layout" value="{{ layout }}">{% include 'income/field.html' with field=history_filter.q %}{% include 'income/field.html' with field=history_filter.source_filter %}<button class="noot-live-tab" type="submit">Filter</button></form>
+  </div>
+  {% if history_rows %}
+    {% if layout == 'desktop' %}<div class="day8-table-wrap bg-surface border border-outline rounded-lg"><table class="day8-table"><thead><tr><th>Date</th><th>Reference</th><th>Description</th><th>Source</th><th>Original</th><th>Converted</th></tr></thead><tbody>{% for item in history_rows %}<tr><td>{{ item.date|date:'j M Y' }}</td><td><a href="{% url 'income-receipt' item.id %}?layout={{ layout }}" class="text-primary font-mono">{{ item.id|stringformat:'s'|truncatechars:13 }}</a></td><td>{{ item.description }}{% if item.reversed %} <small>(Reversed)</small>{% endif %}</td><td>{{ item.source }}</td><td class="font-mono">{{ item.original }}</td><td class="font-mono text-primary">{{ item.converted }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="flex flex-col gap-3">{% for item in history_rows %}<article class="noot-live-card"><div class="day8-heading"><strong>{{ item.description }}</strong><span class="font-mono text-primary">{{ item.converted }}</span></div><p class="text-on-surface-muted">{{ item.date|date:'j M Y' }} · {{ item.source }}{% if item.reversed %} · Reversed{% endif %}</p><p class="font-mono">{{ item.original }}</p><a class="text-primary" href="{% url 'income-receipt' item.id %}?layout={{ layout }}">View receipt</a></article>{% endfor %}</div>{% endif %}
+  {% else %}<div class="noot-live-card"><h3>No recorded wins found</h3><p class="text-on-surface-muted">Income transactions will appear here after they are successfully posted with their allocations.</p></div>{% endif %}
+  {% if history_page.paginator.num_pages > 1 %}<nav class="day8-heading" aria-label="Income history pages">{% if history_page.has_previous %}<a class="noot-live-tab" href="?{{ history_query }}&amp;page={{ history_page.previous_page_number }}">Previous</a>{% endif %}<span>Page {{ history_page.number }} of {{ history_page.paginator.num_pages }}</span>{% if history_page.has_next %}<a class="noot-live-tab" href="?{{ history_query }}&amp;page={{ history_page.next_page_number }}">Next</a>{% endif %}</nav>{% endif %}
+</section>
+{% endif %}

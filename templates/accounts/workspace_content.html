@@ -1,5 +1,7 @@
 {% if section == 'profile' %}
 <section class="noot-live-card"><h2 class="font-headline text-headline-md">Account details</h2><p>{{ request.user.get_full_name }}</p><p>{{ request.user.email }}</p><p>Base currency: {{ profile.base_currency }}</p><p>Financial timezone: {{ profile.timezone }}</p><p class="text-on-surface-muted">Account email verification and two-factor authentication are not enabled.</p></section>
+{% elif section == 'income' %}
+{% include 'income/income_content.html' %}
 {% elif section == 'budgets' or section == 'settings' %}
 {% include 'budgets/settings_content.html' %}
 {% else %}<section class="noot-live-card"><h2 class="font-headline text-headline-md">{{ page_title }}</h2><p class="text-on-surface-muted">This protected workspace is ready for its financial implementation milestone. No transactions or balances are calculated yet.</p></section>{% endif %}

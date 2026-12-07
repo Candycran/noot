@@ -38,6 +38,9 @@ TITLES={'dashboard':'Dashboard','income':'Income Log','expenses':'Expense Log','
 @require_safe
 def workspace(request, section='dashboard'):
     if section not in TITLES: raise Http404
+    if section == 'dashboard':
+        from dashboard.services import render_dashboard
+        return render_dashboard(request)
     profile=FinancialProfile.objects.for_user(request.user).filter(setup_complete=True).first()
     if not profile: return redirect('setup')
     shares=RuleShare.objects.filter(rule_set=profile.active_rule_set, rule_set__user=request.user, category__user=request.user).select_related('category').order_by('tie_order')

@@ -57,7 +57,8 @@ def test_registration_login_setup_shell(client,layout):
     assert not FinancialEvent.objects.for_user(user).exists()
     response=client.get(reverse('dashboard'),{'layout':layout})
     assert response.status_code==200 and b'645,000' not in response.content and b'ZKsync' not in response.content
-    assert b'Not calculated' in response.content
+    assert b'No recorded transactions in this month.' in response.content
+    assert b'Not calculated' not in response.content
     assert client.get(reverse('logout')).status_code==405
     assert client.post(reverse('logout')).url==reverse('login')
     assert client.get(reverse('dashboard')).status_code==302

@@ -3,7 +3,7 @@ const viewport=window.matchMedia('(max-width: 1023px)');
 // Only automatic layout selection before editing, never discard a submitted form or reset token URL.
 let dirty=false;
 document.addEventListener('input',()=>{dirty=true;});
-function syncLayout(){const wanted=viewport.matches?'mobile':'desktop';if(dirty||document.querySelector('.errorlist,[data-income-preview],[data-expense-preview]')||document.body.dataset.liveVariant===wanted)return;const u=new URL(window.location.href);u.searchParams.set('layout',wanted);window.location.replace(u.href);}
+function syncLayout(){const wanted=viewport.matches?'mobile':'desktop';if(dirty||document.querySelector('.errorlist,[data-income-preview],[data-expense-preview],[data-capital-preview]')||document.body.dataset.liveVariant===wanted)return;const u=new URL(window.location.href);u.searchParams.set('layout',wanted);window.location.replace(u.href);}
 if(!document.querySelector('input[type=password]') && !document.querySelector('#live-setup')){syncLayout();viewport.addEventListener('change',syncLayout);}else if(!location.search.includes('layout=')&&!document.querySelector('.errorlist')){syncLayout();}
 for(const a of document.querySelectorAll('a[href]')){const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname===location.pathname)a.setAttribute('aria-current','page');}
 const sidebar=document.getElementById('desktop-sidebar'), toggle=document.getElementById('sidebar-toggle');

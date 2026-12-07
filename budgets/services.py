@@ -152,6 +152,11 @@ def category_command(user,revision,data):
         if Category.objects.filter(user_id=p.user_id,parent=c.parent,name__iexact=name,archived_at__isnull=True).exclude(pk=c.pk).exists(): raise ValidationError('This name is already in use at this level.')
         c.name=name; checked(c); p.revision+=1; checked(p)
     elif action=='category_archive':
+        if c.role=='crypto':
+            from capital.services import capital_journal
+            events, principal = capital_journal(p.user)
+            if any(e.category_id==c.pk and principal['remaining'].get(str(e.pk),0)>0 for e in events):
+                raise ValidationError('Return or reconcile outstanding deployed principal before archiving this category.')
         if shares[key][0] or any(key==o or key in ds for o,ds in routes.items()): raise ValidationError('Set its weight to zero and remove all redistribution references before archiving.')
         if c.children.exists(): raise ValidationError('A bucket with historical or active subcategories cannot be archived in Version 1.')
         if Target.objects.filter(category=c,archived_at__isnull=True).exists() or Target.objects.filter(category=c,cycles__status__in=('open','overdue')).exists() or (LedgerEntry.objects.filter(category=c).aggregate(total=Sum('signed_delta_minor'))['total'] or 0)!=0:

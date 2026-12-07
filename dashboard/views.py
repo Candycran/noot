@@ -38,6 +38,9 @@ TITLES={'dashboard':'Dashboard','income':'Income Log','expenses':'Expense Log','
 @require_safe
 def workspace(request, section='dashboard'):
     if section not in TITLES: raise Http404
+    if section == 'reports':
+        from analytics.services import render_reports
+        return render_reports(request)
     if section == 'dashboard':
         from dashboard.services import render_dashboard
         return render_dashboard(request)

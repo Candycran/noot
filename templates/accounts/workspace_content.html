@@ -2,6 +2,8 @@
 <section class="noot-live-card"><h2 class="font-headline text-headline-md">Account details</h2><p>{{ request.user.get_full_name }}</p><p>{{ request.user.email }}</p><p>Base currency: {{ profile.base_currency }}</p><p>Financial timezone: {{ profile.timezone }}</p><p class="text-on-surface-muted">Account email verification and two-factor authentication are not enabled.</p></section>
 {% elif section == 'targets' or section == 'bills' %}
 {% include 'targets/target_content.html' %}
+{% elif section == 'expenses' %}
+{% include 'expenses/expense_content.html' %}
 {% elif section == 'income' %}
 {% include 'income/income_content.html' %}
 {% elif section == 'budgets' or section == 'settings' %}

@@ -8,6 +8,8 @@ from income.views import income_page, income_receipt
 
 from targets.views import target_page
 
+from expenses.views import expense_page, expense_receipt
+
 urlpatterns = [
     path('',workspace,name='dashboard'),
     path('login/',views.sign_in,name='login'),
@@ -26,5 +28,7 @@ urlpatterns = [
     path('income/<uuid:event_id>/',income_receipt,name='income-receipt'),
     path('targets/',target_page,name='day10-targets'),
     path('bills/',target_page,{'section':'bills'},name='day10-bills'),
+    path('expenses/',expense_page,name='day12-expenses'),
+    path('expenses/<uuid:event_id>/',expense_receipt,name='expense-receipt'),
     path('<slug:section>/',workspace,name='workspace'),
 ]

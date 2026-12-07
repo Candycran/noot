@@ -95,9 +95,13 @@ def test_adapter(owner):
     debt=next(c for c in leaves if c.role=='debt');assert caps[str(debt.pk)].limit==0
     crypto=next(c for c in leaves if c.role=='crypto');assert caps[str(crypto.pk)].limit is None
 
-def test_rent_adapter_fails_closed(owner):
+def test_rent_adapter_requires_funding_month(owner):
     t=create(owner,'rent','annual','rent','900000');p=profile(owner)
-    with pytest.raises(ValidationError,match='Rent schedule'):svc.capacity_provider(p,SimpleNamespace(local_date=date(2026,12,6)),[t.category])
+    c=svc.latest_cycle(t)
+    cap=svc.capacity_provider(p,SimpleNamespace(local_date=date(2026,12,6)),[t.category])[str(t.category_id)]
+    assert cap.limit==90_000_000 and cap.rent_month_id==str(c.rent_months.get(month_index=1).pk)
+    c.rent_months.all().delete()
+    with pytest.raises(ValidationError,match='rent schedule'):svc.capacity_provider(p,SimpleNamespace(local_date=date(2026,12,6)),[t.category])
 
 def test_pages_read_only(owner,client):
     client.force_login(owner);t=create(owner);before=profile(owner).revision

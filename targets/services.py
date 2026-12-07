@@ -1,4 +1,4 @@
-"""Day 10 target commands and read-only capacity adapter. Rent schedules are Day 11.
+"""Target commands and read-only capacity adapter, including annual rent schedules.
 All commands share the Day 7/9 owner lock. GET never advances periods.
 """
 from datetime import date
@@ -129,7 +129,10 @@ def create_target(user, revision, data):
         raise ValidationError('This category already has activity in the initial cycle. Reconcile it before creating a target.')
     target=checked(Target(user=user,category=c,kind=kind,subtype=subtype,name=name))
     rev=checked(TargetRevision(target=target,revision=1,amount_minor=money(p,data.get('amount')),start_date=start,due_date=due,frequency=kind,priority=priority_value(data.get('priority',1)),effective_at=timezone.now(),annual_advance_allowed=kind=='annual'))
-    make_cycle(target,rev,start,balance(target,before=start))
+    cycle=make_cycle(target,rev,start,balance(target,before=start))
+    if subtype=='rent':
+        from .rent import schedule
+        schedule(cycle)
     bump(p,'target_created',target,rev.pk)
     return target
 
@@ -161,7 +164,10 @@ def advance_periods(user, revision):
     for t in Target.objects.for_user(user).filter(archived_at__isnull=True).order_by('pk'):
         c=latest_cycle(t)
         if not c: raise ValidationError('Target is missing its funding cycle.')
-        if t.subtype=='rent': continue # Day 11 owns rent schedule closure and overdue state.
+        if t.subtype=='rent':
+            from .rent import advance
+            changed+=advance(c,today)
+            continue
         if t.kind=='monthly':
             while c.status=='open' and c.end_date_exclusive<=today:
                 boundary=c.end_date_exclusive
@@ -191,18 +197,22 @@ def complete_goal(user, revision, data):
 @transaction.atomic
 def renew_annual(user,revision,data):
     p=locked(user,revision); t=active_target(p,data.get('target')); c=latest_cycle(t); start=month_start(local_today(p))
-    if t.kind!='annual' or t.subtype=='rent' or not c or c.status!='closed' or start<c.end_date_exclusive:
-        raise ValidationError('Only a closed non-rent annual target can be renewed here.')
+    if t.kind!='annual' or not c or c.status!='closed' or start<c.end_date_exclusive:
+        raise ValidationError('Only a closed annual target can be renewed here.')
     old=t.revisions.order_by('-revision').first(); due=due_value(data.get('due_date'),start)
     if due and due>=add_months(start,12): raise ValidationError('Due date must be within the new annual cycle.')
     if owned_entries(t).filter(event__local_date__gte=start).exists(): raise ValidationError('New-cycle activity requires reconciliation.')
     rev=checked(TargetRevision(target=t,revision=old.revision+1,amount_minor=money(p,data.get('amount')),start_date=start,due_date=due,frequency='annual',priority=priority_value(data.get('priority',old.priority)),effective_at=timezone.now(),annual_advance_allowed=True))
-    make_cycle(t,rev,start,balance(t,before=start)); bump(p,'target_renewed',t,rev.pk)
+    new=make_cycle(t,rev,start,balance(t,before=start))
+    if t.subtype=='rent':
+        from .rent import schedule
+        schedule(new)
+    bump(p,'target_renewed',t,rev.pk)
     return t
 
 
 def capacity_provider(profile,intent,leaves):
-    """Read-only adapter for Day 9. Fail closed until rent integration is available."""
+    """Read-only capacity adapter for live posting, including rent month attribution."""
     today=local_today(profile); result={}
     for leaf in leaves:
         if leaf.user_id!=profile.user_id: raise ValidationError('Invalid category owner.')
@@ -212,11 +222,18 @@ def capacity_provider(profile,intent,leaves):
             result[key]=Capacity(0 if leaf.role in ('debt','rent') else None); continue
         c=latest_cycle(t)
         if not c: raise ValidationError('Missing target funding cycle.')
-        if t.subtype=='rent': raise ValidationError('Rent schedule integration is required before allocation.')
         if c.status=='closed': result[key]=Capacity(0); continue
         if c.start_date>intent.local_date or intent.local_date>today: raise ValidationError('Income date is outside the current funding cycle.')
         if c.status=='open' and c.end_date_exclusive and c.end_date_exclusive<=today: raise ValidationError('Advance target periods before previewing income.')
         s=state(c)
         if s.capacity>MAX_MINOR: raise ValidationError('Funding capacity exceeds supported amount.')
-        result[key]=Capacity(s.capacity,str(c.pk))
+        rent_month_id=None
+        if t.subtype=='rent':
+            if c.status=='overdue':
+                if intent.local_date<c.end_date_exclusive: raise ValidationError('Rent funding month is closed.')
+            else:
+                m=c.rent_months.filter(start_date__lte=intent.local_date,end_date_exclusive__gt=intent.local_date,closed_funding_minor__isnull=True).first()
+                if not m: raise ValidationError('Advance the rent schedule before allocating.')
+                rent_month_id=str(m.pk)
+        result[key]=Capacity(s.capacity,str(c.pk),rent_month_id)
     return result

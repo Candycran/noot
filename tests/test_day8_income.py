@@ -59,8 +59,8 @@ def test_income_get_and_preview(client,owner,layout):
     d=data(owner)
     r=client.post(url,d)
     assert r.status_code==200 and b'800,000.00' in r.content and b'200,000.00' in r.content
-    assert b'Initial split, before target checks and redistribution' in r.content
-    assert b'not yet enabled' in r.content and d['request_key'].encode() in r.content
+    assert b'Final allocation after target checks and redistribution' in r.content
+    assert b'confirmation_token' in r.content and d['request_key'].encode() in r.content
     assert client.post(url,d).status_code==200
     assert not FinancialEvent.objects.for_user(owner).exists()
     assert not LedgerEntry.objects.filter(event__user=owner).exists()

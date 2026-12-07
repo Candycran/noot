@@ -56,9 +56,9 @@ def build_plan(profile, intent, capacity_provider):
                 raise ValidationError('Invalid or stale target cycle attribution.')
             if cycle.status == 'open' and cycle.end_date_exclusive and cycle.end_date_exclusive <= local_today(profile):
                 raise ValidationError('Advance the target period before posting.')
-            if cycle.target.subtype == 'rent' and not cap.rent_month_id:
+            if cycle.target.subtype == 'rent' and not cap.rent_month_id and not (cycle.status=='overdue' and cycle.end_date_exclusive and intent.local_date>=cycle.end_date_exclusive):
                 raise ValidationError('Rent allocations require a funding month.')
-            if cap.rent_month_id and not RentMonth.objects.filter(pk=cap.rent_month_id, annual_cycle=cycle, closed_funding_minor__isnull=True).exists():
+            if cap.rent_month_id and not RentMonth.objects.filter(pk=cap.rent_month_id, annual_cycle=cycle, closed_funding_minor__isnull=True, start_date__lte=intent.local_date, end_date_exclusive__gt=intent.local_date).exists():
                 raise ValidationError('Invalid rent month attribution.')
         elif cap.limit != 0 and (target or category.role in ('debt','rent')):
             raise ValidationError('Obligation allocations require an eligible target cycle.')

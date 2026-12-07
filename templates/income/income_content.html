@@ -9,10 +9,10 @@
 {% else %}
 <section aria-label="Record a win and allocation preview" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start day8-grid"{% if income_bound %} data-income-preview{% endif %}>
   <article class="lg:col-span-7 bg-surface border border-outline rounded-lg p-6 flex flex-col gap-5 day8-panel">
-    <header class="day8-heading border-b border-outline pb-4"><div><h2 class="font-headline text-headline-md">Record a Win</h2><p class="text-on-surface-muted">Give every amount you actually earn a job</p></div><span class="day8-preview-tag">Preview only</span></header>
+    <header class="day8-heading border-b border-outline pb-4"><div><h2 class="font-headline text-headline-md">Record a Win</h2><p class="text-on-surface-muted">Give every amount you actually earn a job</p></div><span class="day8-preview-tag">Preview &amp; confirm</span></header>
     <form id="record-win-form" action="{% url 'day8-income' %}?layout={{ layout }}" method="post" class="flex flex-col gap-4" autocomplete="off">
       {% csrf_token %}<input type="hidden" name="action" value="preview">{{ form.request_key }}{{ form.revision }}
-      {{ form.non_field_errors }}{{ form.request_key.errors }}{{ form.revision.errors }}
+      {% if confirmation_error %}<p class="day8-notice" role="alert">{{ confirmation_error }}</p>{% endif %}{{ form.non_field_errors }}{{ form.request_key.errors }}{{ form.revision.errors }}
       <div class="day8-fields two">{% include 'income/field.html' with field=form.local_date %}{% include 'income/field.html' with field=form.source %}</div>
       {% include 'income/field.html' with field=form.description %}
       <div class="day8-fields three">{% include 'income/field.html' with field=form.currency %}{% include 'income/field.html' with field=form.quantity %}{% include 'income/field.html' with field=form.rate %}</div>
@@ -20,19 +20,20 @@
       {% include 'income/field.html' with field=form.notes %}
       <div class="day8-heading"><a class="noot-live-tab" href="{% url 'day8-income' %}?layout={{ layout }}">Clear / new preview</a><button type="submit" class="noot-live-primary"><span aria-hidden="true" class="material-symbols-outlined text-[18px]">calculate</span>Preview Win</button></div>
     </form>
-    <p class="day8-notice">This is a calculation only. Nothing is recorded in your account until the allocation engine can commit the win and its allocations together.</p>
+    <p class="day8-notice">Previewing may advance funding periods but does not record income or move cash. Confirm the exact preview on the right.</p>
   </article>
   <div class="lg:col-span-5 flex flex-col gap-6 min-w-0">
     <article class="bg-surface border border-outline rounded-lg p-6 flex flex-col gap-4 day8-panel" id="allocation-preview-card">
-      <header><h2 class="font-headline text-headline-md">Projected Allocation</h2><p class="text-on-surface-muted">Initial split, before target checks and redistribution</p></header>
+      <header><h2 class="font-headline text-headline-md">Projected Allocation</h2><p class="text-on-surface-muted">Final allocation after target checks and redistribution</p></header>
       {% if preview %}
       <p class="text-on-surface-muted">Rule version {{ preview.rule_version }} · {{ preview.converted }} · 100%</p>
-      <div>{% for row in preview.rows %}<div class="day8-rule"><span>{{ row.name }} ({{ row.percent }}%)</span><strong class="font-mono day8-role-{{ row.role }}">{{ profile.base_currency }} {{ row.amount }}</strong></div>{% for child in row.children %}<div class="day8-rule day8-child"><span>{{ child.name }} ({{ child.percent }}% of bucket)</span><span class="font-mono">{{ profile.base_currency }} {{ child.amount }}</span></div>{% endfor %}{% endfor %}</div>
-      <dl class="day8-details"><dt>Draft request reference</dt><dd class="font-mono">{{ preview.reference }}</dd></dl>
-      <p class="text-on-surface-muted">Preview reflects the submitted values. Calculate again after editing. This is not an allocation receipt and does not reflect target eligibility.</p>
-      {% else %}<p class="text-on-surface-muted">Preview a win to see the initial distribution under your saved rules.</p>{% endif %}
+      <div>{% for row in preview.rows %}<div class="day8-rule"><div>{{ row.name }}<small>Initial {{ profile.base_currency }} {{ row.initial }}</small></div><strong class="font-mono">{{ profile.base_currency }} {{ row.amount }}</strong></div>{% endfor %}</div>
+      <details><summary>Allocation and redistribution trace</summary>{% for row in preview.trace %}<div class="day8-rule"><div>{{ row.origin }} → {{ row.destination }}<small>{{ row.reason|capfirst }}</small></div><span class="font-mono">{{ profile.base_currency }} {{ row.amount }}</span></div>{% endfor %}</details>
+      <dl class="day8-details"><dt>Draft request reference</dt><dd class="font-mono">{{ preview.reference }}</dd><dt>Confirm date</dt><dd>{{ preview.date|date:'j M Y' }}</dd><dt>Source</dt><dd>{{ preview.source }}</dd><dt>Description</dt><dd>{{ preview.description }}</dd><dt>Original amount</dt><dd>{{ preview.original }}</dd><dt>Rate</dt><dd>{{ preview.rate }}</dd>{% if preview.notes %}<dt>Notes</dt><dd>{{ preview.notes }}</dd>{% endif %}</dl>
+      <p class="text-on-surface-muted">Confirm this exact snapshot within 15 minutes. Editing the input form does not change this snapshot; calculate a new preview after editing. A changed financial state requires a new preview.</p>
+      {% else %}<p class="text-on-surface-muted">Preview a win to see the final distribution under your saved rules and targets.</p>{% endif %}
       <div class="day8-notice"><span aria-hidden="true" class="material-symbols-outlined text-savings">info</span><p>Allocations are internal financial records only. Noot does not transfer cash or cryptocurrency between wallets.</p></div>
-      <button class="noot-live-primary" disabled type="button">Record Win (not yet enabled)</button>
+      {% if preview %}<form method="post" action="{% url 'day8-income' %}?layout={{ layout }}" class="flex flex-col gap-2">{% csrf_token %}<input type="hidden" name="action" value="confirm"><input type="hidden" name="confirmation_token" value="{{ preview.token }}"><button class="noot-live-primary" type="submit">Record Win</button></form>{% else %}<button class="noot-live-primary" disabled type="button">Record Win (preview required)</button>{% endif %}
     </article>
   </div>
 </section>

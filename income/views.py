@@ -4,6 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Q
+from django.db import IntegrityError, OperationalError
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_http_methods, require_safe
@@ -11,7 +12,8 @@ from accounts.views import live_render
 from engine.money import format_minor
 from finance.models import AllocationTrace, FinancialEvent, FinancialProfile, LedgerEntry
 from .forms import HistoryFilter, IncomePreviewForm
-from .services import existing_income, prepare_income, preliminary_split
+from .confirmation import preview_income, confirm_income
+from accounts.views import variant
 
 
 def current_profile(request):
@@ -75,28 +77,45 @@ def page_context(p):
 def income_page(request):
     p=current_profile(request)
     if not p: return redirect('setup')
-    form=IncomePreviewForm(p,request.POST if request.method=='POST' else None)
+    action=request.POST.get('action') if request.method=='POST' else None
+    form=IncomePreviewForm(p,request.POST if action=='preview' else None)
     ctx=page_context(p); status=200
     if request.method=='POST':
-        if request.POST.get('action')!='preview':
-            form.add_error(None,'Only income previews are enabled. Recording a win requires the allocation engine.')
-            status=400
-        elif not form.is_valid():
-            status=400
-        else:
-            try:
-                p,intent=prepare_income(request.user,form.cleaned_data)
-                old=existing_income(request.user,intent)
-                if old: return redirect('income-receipt',event_id=old.pk)
-                rows=preliminary_split(p,intent)
-            except ValidationError as exc:
-                form.add_error(None,exc); status=400
+        try:
+            if action=='confirm':
+                event=confirm_income(request.user,request.POST.get('confirmation_token'))
+                from django.urls import reverse
+                return redirect(reverse('income-receipt',kwargs={'event_id':event.pk})+'?layout='+variant(request))
+            if action!='preview':
+                raise ValidationError('Preview and confirm the win before posting.')
+            if not form.is_valid():
+                status=400
             else:
+                old,p,intent,plan,detail=preview_income(request.user,form.cleaned_data)
+                if old: return redirect('income-receipt',event_id=old.pk)
+                labels,token=detail
                 c=intent.conversion
-                ctx.update(profile=p, preview={'reference':str(intent.request_key),'original':f'{c.quantity_text} {c.currency}',
-                           'rate':c.rate_text,'converted':f'{c.base_currency} {format_minor(c.base_minor,c.minor_scale)}',
-                           'rule_version':intent.rule_version,'rows':rows})
-    ctx.update(form=form, income_bound=request.method=='POST', **history_context(request,p))
+                initial=dict(plan.initial); final={key:0 for key in initial}
+                for line in plan.lines: final[line.destination]=final.get(line.destination,0)+line.amount
+                def fmt(n): return format_minor(n,c.minor_scale)
+                rows=[{'name':labels[key],'initial':fmt(initial.get(key,0)),'amount':fmt(value)} for key,value in final.items()]
+                traces=[{'origin':labels[line.origin],'destination':labels[line.destination],'amount':fmt(line.amount),'reason':line.reason} for line in plan.lines]
+                # The explicit period command may have advanced the profile revision.
+                revised=request.POST.copy(); revised['revision']=str(p.revision)
+                form=IncomePreviewForm(p,revised)
+                ctx.update(profile=p,preview={'reference':str(intent.request_key),'original':f'{c.quantity_text} {c.currency}',
+                   'rate':c.rate_text,'converted':f'{c.base_currency} {fmt(c.base_minor)}','date':intent.local_date,
+                   'description':intent.description,'source':intent.source_name,'notes':intent.notes,
+                   'rule_version':intent.rule_version,'rows':rows,'trace':traces,'token':token})
+        except ValidationError as exc:
+            ctx['confirmation_error']=' '.join(exc.messages);status=400
+            p=current_profile(request)
+            # Do not silently create a new key or revision on a failed confirmation.
+            # The original preview can be retried using browser Back while still valid.
+        except (IntegrityError,OperationalError):
+            ctx['confirmation_error']='Unable to complete the operation. Check Income History before retrying the same confirmation.';status=409
+            p=current_profile(request)
+    ctx.update(profile=p,form=form,income_bound=request.method=='POST',**history_context(request,p))
     return live_render(request,'workspace',ctx,status=status)
 
 

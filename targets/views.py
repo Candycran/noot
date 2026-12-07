@@ -12,6 +12,7 @@ from finance.models import FinancialProfile, Category, Target
 from engine.money import format_minor
 from engine.target_math import add_months
 from income.services import local_today
+from .rent import display_rows
 from .services import (create_target, revise_target, advance_periods, complete_goal, renew_annual, latest_cycle,state)
 
 
@@ -39,7 +40,13 @@ def context(p, section, selected):
         if due and t.kind=='monthly':
             due=c.start_date.replace(day=min(due.day,(add_months(c.start_date,1)-c.start_date).days))
         pending=t.revisions.order_by('-revision').first()
-        rows.append(dict(target=t,cycle=c,planned=fmt(s.planned),paid=fmt(s.paid),reserve=fmt(s.balance),remaining=fmt(s.remaining),outstanding=fmt(max(0,s.planned-s.paid)),carry=fmt(c.carry_in_minor),due=due,overdue=overdue,status='Overdue / advance required' if overdue and c.status!='overdue' else 'Overdue' if overdue else s.status,payment=s.payment_status,progress=f'{Decimal(s.progress)*100/Decimal(s.planned):.1f}',bar=min(100,max(0,s.progress*100//s.planned)),can_complete=t.kind=='one_time' and not closed and s.remaining==0 and s.balance>=0,can_revise=t.kind!='annual' and not closed,can_renew=t.kind=='annual' and t.subtype!='rent' and closed,amount=str(Decimal(s.planned).scaleb(-p.minor_scale)),pending=fmt(pending.amount_minor) if pending.pk!=c.revision_id else '',pending_date=pending.start_date,hero=t.subtype in ('debt','rent')))
+        rows.append(dict(target=t,cycle=c,planned=fmt(s.planned),paid=fmt(s.paid),reserve=fmt(s.balance),remaining=fmt(s.remaining),outstanding=fmt(max(0,s.planned-s.paid)),carry=fmt(c.carry_in_minor),due=due,overdue=overdue,status='Overdue / advance required' if overdue and c.status!='overdue' else 'Overdue' if overdue else s.status,payment=s.payment_status,progress=f'{Decimal(s.progress)*100/Decimal(s.planned):.1f}',bar=min(100,max(0,s.progress*100//s.planned)),can_complete=t.kind=='one_time' and not closed and s.remaining==0 and s.balance>=0,can_revise=t.kind!='annual' and not closed,can_renew=t.kind=='annual' and closed,amount=str(Decimal(s.planned).scaleb(-p.minor_scale)),pending=fmt(pending.amount_minor) if pending.pk!=c.revision_id else '',pending_date=pending.start_date,hero=t.subtype in ('debt','rent')))
+        if t.subtype=='rent':
+            rent_rows=display_rows(c,today)
+            for item in rent_rows:
+                for field in ('planned','carry_in','need','contributions','remaining','carry_out'):
+                    if field in item: item[field]=fmt(item[field])
+            rows[-1]['rent_rows']=rent_rows
         if t.subtype=='bill' and not closed:
             totals['planned']+=s.planned;totals['funded']+=min(max(0,s.balance),max(0,s.planned-s.paid));totals['paid']+=s.paid;totals['remaining']+=s.remaining
     return dict(section=section,page_title='Recurring Bills' if section=='bills' else 'Targets & Goals',profile=p,rows=rows,leaves=leaves,totals={k:fmt(v) for k,v in totals.items()},selected=selected,filters=[('','All Targets'),('monthly','Monthly'),('annual','Yearly'),('rolling','Rolling'),('one_time','One-Time')],design_preview=settings.DEBUG and settings.NOOT_ENABLE_PREVIEW)

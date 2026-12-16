@@ -12,6 +12,8 @@ from expenses.views import expense_page, expense_receipt
 
 from capital.views import capital_page, capital_receipt
 
+from journal.views import history
+
 urlpatterns = [
     path('',workspace,name='dashboard'),
     path('login/',views.sign_in,name='login'),
@@ -34,5 +36,7 @@ urlpatterns = [
     path('expenses/<uuid:event_id>/',expense_receipt,name='expense-receipt'),
     path('capital/',capital_page,name='day15-capital'),
     path('capital/<uuid:event_id>/',capital_receipt,name='capital-receipt'),
+    path('history/',history,name='journal-history'),
+    path('history/<uuid:event_id>/',history,name='journal-receipt'),
     path('<slug:section>/',workspace,name='workspace'),
 ]

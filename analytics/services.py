@@ -17,8 +17,8 @@ from expenses.services import CLASSES
 
 
 def analytics_context(p, start_raw='',end_raw=''):
-    from capital.services import capital_journal
-    capital_journal(p.user)
+    from journal.services import validate_journal_links
+    validate_journal_links(p.user)
     today=local_today(p); start,end=date_range(start_raw,end_raw,today)
     def fmt(n):return f'{p.base_currency} {format_minor(n,p.minor_scale)}'
     cats=list(Category.objects.for_user(p.user).order_by('name','pk')); by_id={c.pk:c for c in cats}; parents={c.parent_id for c in cats if c.parent_id}

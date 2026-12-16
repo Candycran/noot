@@ -21,8 +21,8 @@ def selected_month(raw,today):
 
 
 def dashboard_context(p, raw_month=''):
-    from capital.services import capital_journal
-    capital_journal(p.user)
+    from journal.services import validate_journal_links
+    validate_journal_links(p.user)
     today=local_today(p); start=selected_month(raw_month,today); end=add_months(start,1)
     def fmt(n): return f'{p.base_currency} {format_minor(n,p.minor_scale)}'
     cats=list(Category.objects.for_user(p.user).order_by('name','pk'))
@@ -78,7 +78,7 @@ def dashboard_context(p, raw_month=''):
         snap=original.label_snapshot or {}; label=snap.get('source_name') or snap.get('category_name') or original.get_kind_display()
         direction={'income':1,'expense':-1,'capital_deployment':-1,'capital_return':1,'opening_cash':1}.get(original.kind,0)
         amount=direction*e.base_amount_minor*(-1 if e.kind=='correction_reversal' else 1)
-        recent.append(dict(id=e.pk,day=e.local_date,description=e.description,kind=e.kind.replace('_',' '),label=label,original=f'{e.original_quantity_text} {e.currency}',amount=fmt(amount),positive=amount>0,receipt='income-receipt' if e.kind=='income' else 'expense-receipt' if e.kind in ('expense','capital_deployment') else 'capital-receipt' if e.kind=='capital_return' else ''))
+        recent.append(dict(id=e.pk,day=e.local_date,description=e.description,kind=e.kind.replace('_',' '),label=label,original=f'{e.original_quantity_text} {e.currency}',amount=fmt(amount),positive=amount>0,receipt='income-receipt' if e.kind=='income' else 'expense-receipt' if e.kind in ('expense','capital_deployment') else 'capital-receipt' if e.kind=='capital_return' else 'journal-receipt' if e.kind in ('opening_cash','correction_reversal') else ''))
     period=result['period']; totals=result['total']; roles=result['roles']; positive=result['positive_roles']
     deficits=[dict(name=by_id[k].name,amount=fmt(v)) for k,v in result['balances'].items() if v<0]
     return dict(dashboard=dict(month=start.strftime('%Y-%m'),month_label=start.strftime('%B %Y'),today=today,prev=add_months(start,-1).strftime('%Y-%m'),next=add_months(start,1).strftime('%Y-%m') if start<today.replace(day=1) else '',current=today.strftime('%Y-%m'),income=fmt(period.get('income',0)),expenses=fmt(period.get('expense',0)),income_count=result['counts'].get('income',0),cash=fmt(result['cash']),available=fmt(result['spendable']),protected=fmt(result['protected']),deficit=fmt(result['deficit']),deficits=deficits,unallocated=fmt(roles.get('unallocated',0)),savings=fmt(positive.get('savings',0)),rent=fmt(positive.get('rent',0)),crypto=fmt(roles.get('crypto',0)),deployed=fmt(totals.get('capital_deployment',0)),period_deployed=fmt(period.get('capital_deployment',0)),returned=fmt(totals.get('capital_return',0)),outstanding_principal=fmt(totals.get('capital_deployment',0)-totals.get('capital_return',0)),debt=fmt(outstanding),debt_reserve=fmt(debt_reserve),position=fmt(result['cash']-outstanding),allocation=alloc,expense_breakdown=expenses,trend=trend,signed_trend=signed_trend,targets=target_rows[:5],bills=bills[:4],recent=recent,has_events=bool(journal),opening_recorded=any(e.kind=='opening_cash' for e in journal)))

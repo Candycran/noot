@@ -3,27 +3,25 @@
 <html lang="en"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Dashboard — Noot Mobile</title>
+<title>{{ page_title }} | Noot</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
 <link href="/static/noot/stitch/stitch.css" rel="stylesheet"/><link href="/static/noot/stitch/preview.css" rel="stylesheet"/><link href="/static/noot/brand/noot-symbol.svg" rel="icon" type="image/svg+xml"/><link href="/static/noot/stitch/live.css" rel="stylesheet"/><script defer="" src="/static/noot/stitch/live.js"></script>{% if section == 'settings' or section == 'budgets' %}<link rel="stylesheet" href="/static/noot/stitch/day7.css"/><script defer src="/static/noot/stitch/day7.js"></script>{% endif %}{% if section == 'income' %}<link rel="stylesheet" href="/static/noot/stitch/day8.css"/>{% endif %}{% if section == 'targets' or section == 'bills' %}<link rel="stylesheet" href="/static/noot/stitch/day10.css"/>{% endif %}{% if section == 'expenses' %}<link rel="stylesheet" href="/static/noot/stitch/day8.css"/><script defer src="/static/noot/stitch/day12.js"></script>{% endif %}{% if section == 'dashboard' %}<link rel="stylesheet" href="/static/noot/stitch/day13.css"/>{% endif %}{% if section == 'reports' %}<link rel="stylesheet" href="/static/noot/stitch/day14.css"/><script defer src="/static/noot/vendor/plotly.min.js"></script><script defer src="/static/noot/stitch/day14.js"></script>{% endif %}{% if section == 'capital' %}<link rel="stylesheet" href="/static/noot/stitch/day8.css"/><link rel="stylesheet" href="/static/noot/stitch/day15.css"/>{% endif %}{% if section == 'journal' %}<link rel="stylesheet" href="/static/noot/stitch/day8.css"/>{% endif %}</head>
 <body class="bg-background text-on-background font-body antialiased" data-live-variant="mobile">
+<a class="noot-skip-link" href="#noot-main" tabindex="0">Skip to main content</a>
 <div class="flex flex-col bg-background text-on-background pb-24 min-h-screen" data-stitch-vh="min-h-[884px]===min-h-screen">
 
-<header class="sticky top-0 z-20 h-14 px-4 bg-surface border-b border-outline flex items-center justify-between gap-2">
+<header class="noot-mobile-header sticky top-0 z-20 h-14 px-4 bg-surface border-b border-outline flex items-center justify-between gap-2">
 <a class="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded overflow-hidden shrink-0" href="/">
 <img alt="noot" class="h-8 w-auto object-contain rounded" src="/static/noot/stitch/brand-521a53c620fa.png"/>
 </a>
 <div class="flex items-center gap-2">
-<label class="flex items-center">
-<span class="sr-only">Reporting period</span>
 
-</label>
 
 </div>
-<span class="font-label text-on-surface">{{ page_title }}</span><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="noot-live-tab" type="submit">Sign Out</button></form></header>
+<h1 class="font-label text-on-surface noot-mobile-title">{{ page_title }}</h1><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="noot-live-tab" type="submit">Sign Out</button></form></header>
 
-<main class="flex-1 px-4 pt-4 flex flex-col gap-4">{% if design_preview %}<p class="text-on-surface-muted"><a class="text-primary" href="{% url 'preview-section' section %}?layout={{ layout }}">View approved Stitch design (fictional data)</a></p>{% endif %}{% if section == 'dashboard' %}
+<main id="noot-main" tabindex="-1" class="flex-1 px-4 pt-4 flex flex-col gap-4">{% if design_preview %}<p class="text-on-surface-muted"><a class="text-primary" href="{% url 'preview-section' section %}?layout={{ layout }}">View approved Stitch design (fictional data)</a></p>{% endif %}{% if section == 'dashboard' %}
 {% include 'dashboard/dashboard_content.html' %}
 {% else %}{% include 'accounts/workspace_content.html' %}{% endif %}</main>
 
@@ -55,8 +53,8 @@
 <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-on-surface-muted">settings</span>
 <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings</span>
 </a>
-</div>
-<a class="noot-live-tab" href="/profile/">Profile</a></div>
+<a class="noot-live-tab" href="/profile/">Profile</a>
+</div></div>
 
 <nav aria-label="Mobile primary" class="fixed bottom-0 inset-x-0 z-20 h-16 bg-surface border-t border-outline grid grid-cols-5">
 <a class="flex flex-col items-center justify-center gap-0.5 text-primary min-h-[44px]" href="/">
@@ -75,7 +73,7 @@
 <span aria-hidden="true" class="material-symbols-outlined text-[20px]">flag</span>
 <span class="font-label text-label-sm" data-design-text-token="label-sm">Targets</span>
 </a>
-<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" id="open-more-menu" type="button">
+<button class="flex flex-col items-center justify-center gap-0.5 text-on-surface-muted hover:text-on-surface min-h-[44px]" aria-controls="more-menu-drawer" id="open-more-menu" type="button">
 <span aria-hidden="true" class="material-symbols-outlined text-[20px]">more_horiz</span>
 <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
 </button>

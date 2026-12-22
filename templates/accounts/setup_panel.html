@@ -19,7 +19,7 @@
 <p class="text-on-surface-muted">Choose the order in which available excess allocations will be redirected. Any remaining excess will be unallocated. No debt, rent or other targets are created automatically.</p>
 {% for field in priorities %}{% include 'accounts/field.html' %}{% endfor %}
 <div class="noot-live-check">{{ form.redirect_unused }}<label for="{{ form.redirect_unused.id_for_label }}">{{ form.redirect_unused.label }}</label></div>{{ form.redirect_unused.errors }}
-<p class="text-on-surface-muted">If you do not want to redirect unused debt or rent shares, set them to zero and adjust the other percentages. Existing debts, rent targets and opening balances will be configured when their financial workflows are implemented.</p>
+<p class="text-on-surface-muted">If you do not want to redirect unused debt or rent shares, set them to zero and adjust the other percentages. After setup, configure debt and rent targets in Targets &amp; Goals and any existing cash in Financial History before recording ordinary transactions.</p>
 </section>
 <div class="flex gap-3"><button type="button" id="live-back" class="noot-live-tab" hidden>Back</button><button type="button" id="live-next" class="noot-live-primary" hidden>Continue</button><button type="submit" id="live-finish" class="noot-live-primary">Complete setup</button></div>
 </form>

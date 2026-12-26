@@ -125,11 +125,14 @@ def create_target(user, revision, data):
     end=next_end(kind,start)
     if due and end and due>=end: raise ValidationError('Due date must fall inside the first funding cycle.')
     # No retroactive attribution: target creation with earlier entries in the initial cycle needs reconciliation.
-    if LedgerEntry.objects.filter(category=c,event__user=user,event__local_date__gte=start).exists():
+    prior=LedgerEntry.objects.filter(category=c,event__user=user,event__local_date__gte=start)
+    if prior.exclude(Q(event__kind='opening_cash')|Q(event__kind='correction_reversal',event__reverses__kind='opening_cash')).exists():
         raise ValidationError('This category already has activity in the initial cycle. Reconcile it before creating a target.')
     target=checked(Target(user=user,category=c,kind=kind,subtype=subtype,name=name))
     rev=checked(TargetRevision(target=target,revision=1,amount_minor=money(p,data.get('amount')),start_date=start,due_date=due,frequency=kind,priority=priority_value(data.get('priority',1)),effective_at=timezone.now(),annual_advance_allowed=kind=='annual'))
-    cycle=make_cycle(target,rev,start,balance(target,before=start))
+    # Existing opening cash predates target creation and belongs to initial reserve.
+    opening=balance(target,before=start)+sum(prior.values_list('signed_delta_minor',flat=True))
+    cycle=make_cycle(target,rev,start,opening)
     if subtype=='rent':
         from .rent import schedule
         schedule(cycle)

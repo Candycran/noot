@@ -1,4 +1,5 @@
 from django.urls import path
+from config.health import health
 from dashboard.views import preview, workspace
 from accounts import views
 
@@ -15,6 +16,7 @@ from capital.views import capital_page, capital_receipt
 from journal.views import history
 
 urlpatterns = [
+    path('health/', health, name='health'),
     path('',workspace,name='dashboard'),
     path('login/',views.sign_in,name='login'),
     path('register/',views.register,name='register'),

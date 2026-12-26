@@ -1,13 +1,20 @@
-"""Day 18: read-only production security configuration review; no secrets printed.
+"""Day 18 corrected direct invocation under Windows/Powershell.
 
-Requires project Django environment; --production checks the settings as loaded,
-never switches DEBUG or forges production secrets.
+This replaces the Day 18 script solely to make project-root imports work when
+invoked as: python scripts/day18_security_audit.py. Evaluator unchanged.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
+import sys
+from pathlib import Path
 from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 
 def evaluate(settings) -> dict:
@@ -36,19 +43,22 @@ def evaluate(settings) -> dict:
         'backup_access_control_manual_review_required': True,
         'secrets_and_logging_manual_review_required': True,
     }
-    # The purpose is to report actual configured evidence, not declare deployed HTTPS secure.
     return {'checks': checks, 'observations': observations, 'passed': sum(checks.values()), 'required': len(checks), 'production_settings_ready': all(checks.values())}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description='Inspect Noot security-related Django settings without exposing secrets.')
-    parser.add_argument('--production', action='store_true', help='Require production-ready settings, without overriding them.')
+    parser = argparse.ArgumentParser(description='Inspect Noot security settings without exposing secrets.')
+    parser.add_argument('--production', action='store_true', help='Require production readiness without overriding settings.')
     args = parser.parse_args()
-    from config import settings
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+    from django.conf import settings
     result = evaluate(settings)
     result['environment'] = 'development' if settings.DEBUG else 'production_configuration'
     result['live_deployment_verified'] = False
     print(json.dumps(result, indent=2))
+    if args.production and os.environ['DJANGO_SETTINGS_MODULE'] != 'config.production':
+        print('PRODUCTION CONFIGURATION: choose config.production settings.')
+        return 2
     if args.production and not result['production_settings_ready']:
         print('PRODUCTION CONFIGURATION: NOT READY')
         return 2

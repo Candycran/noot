@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 66" role="img" aria-label="Noot symbol">
+  <circle cx="22" cy="26" r="14" fill="none" stroke="#F3F4F6" stroke-width="8"/>
+  <path d="M58 12 A14 14 0 1 0 72 26" fill="none" stroke="#F3F4F6" stroke-width="8" stroke-linecap="round"/>
+  <path d="M59 8 A19 19 0 0 1 77 26 H59 Z" fill="#7B61FF"/>
+  <path d="M40 43 L48 53 L40 63 L32 53 Z" fill="#00F5A0"/>
+</svg>

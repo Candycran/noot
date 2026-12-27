@@ -1,0 +1,17 @@
+/* Auth-only refinements. Approved dark palette and existing copy retained. */
+.noot-auth-brand-panel{align-items:center;text-align:center}
+.noot-auth-brand-panel>div:first-child{width:100%;display:flex;justify-content:center}
+.noot-auth-logo{display:block;width:min(100%,250px);height:auto;max-height:112px;object-fit:contain;background:transparent;border:0;border-radius:0;box-shadow:none}
+.noot-auth-intro{width:100%;margin-inline:auto;align-items:center;text-align:center}
+.noot-auth-intro>div{align-items:center;text-align:center}
+.noot-auth-intro h1,.noot-auth-intro p{text-align:center}
+.noot-auth-brand-panel>p:last-child{text-align:center}
+.noot-auth-mobile-brand{align-items:center;text-align:center}
+.noot-auth-mobile-brand .noot-auth-logo{width:190px;height:auto;max-height:88px}
+@media(min-width:1024px){
+  .noot-auth-brand-panel{padding:clamp(32px,4vw,64px)}
+  .noot-auth-brand-panel .noot-auth-logo{width:min(100%,280px)}
+  .noot-auth-intro{max-width:470px}
+}
+@media(max-width:640px){.noot-auth-mobile-brand .noot-auth-logo{width:176px}}
+@media(prefers-reduced-motion:reduce){.noot-auth-logo{transition:none!important}}

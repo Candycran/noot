@@ -1,0 +1,106 @@
+/* Pre-Day 20 corrections. Exact approved palette; no financial values in CSS. */
+.noot-sticky-sidebar{position:sticky;top:0;align-self:flex-start;height:100vh;height:100dvh;overflow-y:auto;overscroll-behavior:contain;z-index:22}
+.noot-sticky-header{position:sticky;top:0;z-index:21;min-height:64px;flex-shrink:0}
+.noot-logo{object-fit:contain;object-position:left center;display:block;max-width:none}
+.noot-desktop-logo{width:148px;height:46px}
+.noot-mobile-logo{width:116px;height:40px;max-width:116px!important}
+.noot-sidebar-monogram{display:none;font-size:28px;font-weight:800;color:#00F5A0;line-height:1}
+#desktop-sidebar{width:256px;flex-basis:256px;min-width:256px;transition:width .2s ease,flex-basis .2s ease}
+#desktop-sidebar.noot-sidebar-collapsed{width:72px;flex-basis:72px;min-width:72px}
+#desktop-sidebar.noot-sidebar-collapsed .sidebar-label{display:none!important}
+#desktop-sidebar.noot-sidebar-collapsed .noot-sidebar-monogram{display:inline-block}
+#desktop-sidebar.noot-sidebar-collapsed .noot-desktop-logo{display:none}
+#desktop-sidebar.noot-sidebar-collapsed nav a{justify-content:center;padding:10px 8px}
+#desktop-sidebar.noot-sidebar-collapsed nav a .material-symbols-outlined{font-size:23px}
+#desktop-sidebar.noot-sidebar-collapsed>div>.h-16{padding:8px 4px;gap:2px;justify-content:space-between}
+#desktop-sidebar.noot-sidebar-collapsed #sidebar-toggle{width:34px;height:34px;flex-shrink:0}
+/* A compact brand initial and the toggle remain available at 72px. */
+#desktop-sidebar nav a[aria-current="page"],#desktop-sidebar>div:last-child a[aria-current="page"]{
+ background:#202A32;color:#00F5A0;border:1px solid #4A7C6B;font-weight:700}
+#desktop-sidebar nav a:not([aria-current="page"]),#desktop-sidebar>div:last-child a:not([aria-current="page"]){border:1px solid transparent}
+nav[aria-label="Mobile primary"] a[aria-current="page"],#more-menu-drawer a[aria-current="page"]{color:#00F5A0!important;background:rgba(0,245,160,.08)}
+.noot-profile-action{display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;height:44px;border:1px solid #69758A;border-radius:50%;color:#F3F4F6;text-decoration:none}
+.noot-profile-action .material-symbols-outlined{font-size:27px}
+.noot-profile-action[aria-current="page"]{border-color:#00F5A0;color:#00F5A0;background:rgba(0,245,160,.08)}
+.noot-profile-action:hover{border-color:#00F5A0}
+/* Browser autofill must preserve the dark, high-contrast input. */
+.noot-live-input:-webkit-autofill,.noot-live-input:-webkit-autofill:hover,.noot-live-input:-webkit-autofill:focus,
+input:-webkit-autofill,select:-webkit-autofill,textarea:-webkit-autofill{
+ -webkit-text-fill-color:#F3F4F6!important;-webkit-box-shadow:0 0 0 1000px #151B26 inset!important;
+ box-shadow:0 0 0 1000px #151B26 inset!important;caret-color:#F3F4F6;transition:background-color 10000s ease-in-out 0s}
+input:autofill,select:autofill,textarea:autofill{color:#F3F4F6!important;background-color:#151B26!important;caret-color:#F3F4F6}
+.day10-cards>.day10-rent-card{grid-column:1 / -1}
+.day10-rent-schedule{min-width:0;width:100%}
+.day10-rent-table-wrap{display:block;width:100%;overflow-x:auto;max-width:100%;border:1px solid #232B3B;border-radius:8px;scrollbar-color:#69758A #151B26}
+.day10-rent-table{min-width:1000px;width:100%;table-layout:auto}
+.day10-rent-table caption{text-align:left;padding:12px;color:#AEB7C7;font-size:13px}
+.day10-rent-table th,.day10-rent-table td{padding:12px 14px;min-width:135px;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.day10-rent-table th:first-child,.day10-rent-table td:first-child{position:sticky;left:0;z-index:1;background:#151B26;text-align:left;min-width:115px}
+.day10-rent-table thead th{background:#101620;color:#DDE5F0;font-size:12px;white-space:normal;line-height:1.35;vertical-align:bottom}
+.day10-rent-table thead th:first-child{z-index:2;background:#101620}
+.day10-rent-table tbody td[colspan]{white-space:normal;text-align:center}
+.day10-field-error{color:#FF8B9C;font-size:13px;display:block}
+.day10-hint{grid-column:1 / -1;color:#AEB7C7;font-size:13px;line-height:1.6}
+.day10-form [aria-invalid="true"]{border-color:#FF5E7E}
+.noot-cash-reconcile{margin-top:18px;padding:20px;border:1px solid #465967;border-radius:12px;display:flex;flex-direction:column;gap:12px}
+.noot-cash-reconcile h3{font-weight:700;font-size:17px}
+.noot-reconcile-attest{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.noot-reconcile-attest input{accent-color:#00F5A0;width:20px;height:20px;flex-shrink:0}
+.nd-donut circle:not(:first-child){transition:stroke-dasharray 350ms ease,stroke-dashoffset 350ms ease}
+.nd-trend rect{transform-box:fill-box;transform-origin:bottom;animation:noot-bars-enter 480ms ease-out both}
+@keyframes noot-bars-enter{from{transform:scaleY(.01);opacity:.35}to{transform:scaleY(1);opacity:1}}
+.nd-empty-state{color:#AEB7C7;font-size:13px;line-height:1.5;padding:14px;border:1px dashed #465967;border-radius:8px}
+.nd-flow-card .nd-list li{align-items:center}
+.nd-flow-card .nd-number{font-size:clamp(20px,2vw,27px)}
+@media(max-width:360px){.noot-mobile-logo{max-width:95px!important;width:95px;height:36px}.noot-mobile-header{gap:4px}.noot-mobile-header .noot-profile-action{width:36px;height:36px;flex-basis:36px}}
+@media(prefers-reduced-motion:reduce){#desktop-sidebar,.nd-donut circle,.nd-trend rect{animation:none!important;transition:none!important}}
+
+nav[aria-label="Mobile primary"] .noot-more-active{color:#00F5A0;background:rgba(0,245,160,.08)}
+
+/* UI-only follow-up based on December 27 screen recording. */
+.noot-collapse-mark{display:none;width:42px;height:42px;object-fit:contain;flex-shrink:0}
+#desktop-sidebar.noot-sidebar-collapsed{width:80px;min-width:80px;flex-basis:80px}
+#desktop-sidebar.noot-sidebar-collapsed .noot-sidebar-monogram{display:none!important}
+#desktop-sidebar.noot-sidebar-collapsed .noot-collapse-mark{display:block}
+#desktop-sidebar.noot-sidebar-collapsed .noot-desktop-logo{display:none}
+#desktop-sidebar.noot-sidebar-collapsed>div>.h-16{
+  min-height:100px;height:auto;padding:9px 8px;gap:4px;
+  flex-direction:column;align-items:center;justify-content:center
+}
+#desktop-sidebar.noot-sidebar-collapsed>div>.h-16>a{display:flex;justify-content:center;align-items:center;min-height:44px;width:52px;flex-shrink:0}
+#desktop-sidebar.noot-sidebar-collapsed #sidebar-toggle{
+  display:inline-flex;width:36px;height:36px;min-height:36px;align-self:center
+}
+#desktop-sidebar.noot-sidebar-collapsed nav{padding:12px 8px;align-items:stretch}
+#desktop-sidebar.noot-sidebar-collapsed nav a,
+#desktop-sidebar.noot-sidebar-collapsed>div:last-child>a{
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 0;min-height:44px;width:100%;gap:0
+}
+#desktop-sidebar.noot-sidebar-collapsed nav a .material-symbols-outlined,
+#desktop-sidebar.noot-sidebar-collapsed>div:last-child>a .material-symbols-outlined{
+  font-size:25px;line-height:1;flex-shrink:0
+}
+#desktop-sidebar nav a .noot-profile-svg{width:25px;height:25px;display:block;flex-shrink:0}
+#desktop-sidebar.noot-sidebar-collapsed nav a .noot-profile-svg{width:25px;height:25px}
+#desktop-sidebar.noot-sidebar-collapsed>div:last-child{padding:8px;align-items:stretch}
+#desktop-sidebar.noot-sidebar-collapsed>div:last-child .sidebar-label{display:none!important}
+#desktop-sidebar nav a[href="/capital/"]>.material-symbols-outlined,
+#desktop-sidebar nav a[href="/capital/"]:not([aria-current="page"]){color:inherit}
+.noot-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-shrink:0}
+.noot-header-actions form{margin:0;display:flex;align-items:center}
+.noot-header-actions .noot-profile-action{flex:0 0 42px;width:42px;height:42px}
+#desktop-sidebar a:focus-visible,#sidebar-toggle:focus-visible,.noot-header-actions a:focus-visible{outline:2px solid #00F5A0;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#desktop-sidebar.noot-sidebar-collapsed{transition:none}}
+
+/* Pre-Day-20 follow-up: use the normal muted navigation colour for Web3 Capital.
+   Scope tightly to this one link; retain its active-state background, border,
+   current-page semantics, hover, focus and navigation behaviour. */
+#desktop-sidebar nav a[href="/capital/"],
+#desktop-sidebar nav a[href="/capital/"][aria-current="page"] {
+  color: #8C99AE !important;
+}
+#desktop-sidebar nav a[href="/capital/"] > .material-symbols-outlined,
+#desktop-sidebar nav a[href="/capital/"] > .sidebar-label {
+  color: inherit !important;
+}

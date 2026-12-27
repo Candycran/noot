@@ -7,7 +7,17 @@ function syncLayout(){const wanted=viewport.matches?'mobile':'desktop';if(dirty|
 if(!document.querySelector('input[type=password]') && !document.querySelector('#live-setup')){syncLayout();viewport.addEventListener('change',syncLayout);}else if(!location.search.includes('layout=')&&!document.querySelector('.errorlist')){syncLayout();}
 for(const a of document.querySelectorAll('nav[aria-label="Primary"] a[href],nav[aria-label="Mobile primary"] a[href],nav[aria-label="Account access"] a[href],#more-menu-drawer a[href],#desktop-sidebar a[href]')){if(a.querySelector('img'))continue;const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname===location.pathname)a.setAttribute('aria-current','page');}
 const sidebar=document.getElementById('desktop-sidebar'), toggle=document.getElementById('sidebar-toggle');
-if(sidebar&&toggle){toggle.setAttribute('aria-expanded','true');toggle.addEventListener('click',()=>{const collapsed=sidebar.classList.toggle('w-[72px]');sidebar.classList.toggle('w-64',!collapsed);document.querySelectorAll('.sidebar-label').forEach(x=>x.classList.toggle('hidden',collapsed));toggle.setAttribute('aria-expanded',String(!collapsed));toggle.setAttribute('aria-label',collapsed?'Expand navigation sidebar':'Collapse navigation sidebar');});}
+if(sidebar&&toggle){
+  const setCollapsed=collapsed=>{
+    sidebar.classList.toggle('noot-sidebar-collapsed',collapsed);
+    toggle.setAttribute('aria-expanded',String(!collapsed));
+    toggle.setAttribute('aria-label',collapsed?'Expand navigation sidebar':'Collapse navigation sidebar');
+    toggle.title=collapsed?'Expand navigation':'Collapse navigation';
+    const glyph=toggle.querySelector('.material-symbols-outlined');if(glyph)glyph.textContent=collapsed?'menu':'menu_open';
+  };
+  setCollapsed(false);
+  toggle.addEventListener('click',()=>setCollapsed(!sidebar.classList.contains('noot-sidebar-collapsed')));
+}
 const drawer=document.getElementById('more-menu-drawer'), opener=document.getElementById('open-more-menu'), closer=document.getElementById('close-more-menu');
 if(drawer&&opener&&closer){
   opener.setAttribute('aria-expanded','false');

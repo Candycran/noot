@@ -12,6 +12,7 @@ from finance.models import FinancialProfile, Category, Target
 from engine.money import format_minor
 from engine.target_math import add_months
 from income.services import local_today
+from .forms import TargetCreationForm
 from .rent import display_rows
 from .services import (create_target, revise_target, advance_periods, complete_goal, renew_annual, latest_cycle,state)
 
@@ -60,9 +61,12 @@ def target_page(request, section='targets'):
     if not p: return redirect('setup')
     error=''; status=200
     route='day10-bills' if section=='bills' else 'day10-targets'
+    create_form=TargetCreationForm(p,section,request.POST if request.method=='POST' and request.POST.get('action')=='create' else None)
     if request.method=='POST':
         try:
             revision=int(request.POST.get('revision','')); action=request.POST.get('action')
+            if action=='create' and not create_form.is_valid():
+                raise ValidationError('Review the target fields highlighted below and try again.')
             if action=='advance': advance_periods(request.user,revision)
             elif action=='create': create_target(request.user,revision,request.POST)
             elif action=='revise': revise_target(request.user,revision,request.POST)
@@ -78,5 +82,5 @@ def target_page(request, section='targets'):
         p.refresh_from_db()
     selected=request.GET.get('kind','') if section=='targets' else ''
     if selected not in ('','monthly','annual','rolling','one_time'): selected=''
-    ctx=context(p,section,selected);ctx.update(target_error=error,saved=request.GET.get('saved')=='1' and request.method=='GET',target_route=route)
+    ctx=context(p,section,selected);ctx.update(target_error=error,target_form=create_form,saved=request.GET.get('saved')=='1' and request.method=='GET',target_route=route)
     return live_render(request,'workspace',ctx,status=status)

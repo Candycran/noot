@@ -15,7 +15,12 @@ def context(u,a='',b=''):return reports.analytics_context(p(u),a,b)
 @pytest.mark.parametrize('layout',['desktop','mobile'])
 def test_empty(user,client,layout):
     client.force_login(user);r=client.get('/reports/',{'layout':layout})
-    assert r.status_code==200 and b'No recorded transactions yet' in r.content and b'NGN 0.00' in r.content
+    assert r.status_code == 200
+    assert b'NGN 0.00' in r.content
+    # The prior site-wide empty banner was intentionally removed to avoid a duplicate state.
+    # The income-versus-expenses chart must still explain why its visual is empty.
+    assert r.content.count(b'No net income or expense activity in this period.') == 1
+    assert b'No recorded transactions yet' not in r.content
     assert 'no-store' in r['Cache-Control'] and b'plotly.min.js' in r.content
 
 def test_reports_income_expense(user):

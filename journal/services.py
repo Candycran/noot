@@ -10,6 +10,7 @@ from django.db import connection, transaction
 from django.db.models import Max, Q
 from engine.money import convert, format_minor, MoneyError
 from engine.journal_math import opposite
+from engine.reconcile_math import reconcile
 from engine.dashboard_math import SIGNS, ReportError, Envelope, Event, Entry, report
 from finance.models import FinancialEvent, FinancialProfile, Category, LedgerEntry, Target, AuditEvent
 from income.services import local_today, prepare_income
@@ -145,8 +146,68 @@ def opening_event(user,p,d):
     bump(p,e,'opening_cash_posted');return e,None
 
 
+def reconcile_existing_cash(user,p,d):
+    """Owner-locked, current-day recorded-vs-verified adjustment.
+
+    Do not backdate or classify as earned income. We cannot verify an external
+    bank/wallet balance: the user must attest to their evidence. Reject repeated
+    reference identifiers and do not credit a balance that is already recorded.
+    """
+    if d.get('action') != 'reconcile' or d.get('owner') != str(user.pk):
+        raise ValidationError('Invalid reconciliation request.')
+    raw_reference=d.get('source_reference')
+    if not isinstance(raw_reference,str):
+        raise ValidationError('Provide a text reference for the balance you checked.')
+    ref=raw_reference.strip()
+    if not 4 <= len(ref) <= 120 or d.get('attested') is not True:
+        raise ValidationError('Provide an external balance reference and confirm that these funds are not already counted in Noot.')
+    category=Category.objects.for_user(user).filter(pk=key(d.get('category')),archived_at__isnull=True).select_related('parent').first()
+    if not category or category.children.exists() or (category.parent_id and category.parent.archived_at):
+        raise ValidationError('Choose an active terminal category that holds the existing cash.')
+    today=local_today(p)
+    if d.get('day') != today.isoformat():
+        raise ValidationError('Reconciliation uses today’s verified balance. It cannot be backdated to a closed period.')
+    for snap in FinancialEvent.objects.for_user(user).filter(kind='opening_cash',reversal__isnull=True).values_list('label_snapshot',flat=True):
+        if ((snap or {}).get('reconciliation_ref') or '').casefold()==ref.casefold():
+            raise ValidationError('This balance reference was used for an existing cash reconciliation. Review Financial History before continuing.')
+    try: verified=convert(p.base_currency,d.get('quantity'),'1',p.base_currency,p.minor_scale).base_minor
+    except MoneyError as exc:raise ValidationError('Enter the currently verified cash amount in your reporting currency.') from exc
+    recorded=sum(LedgerEntry.objects.filter(event__user=user,category=category).values_list('signed_delta_minor',flat=True))
+    try:diff=reconcile(recorded,verified)
+    except ValueError as exc:raise ValidationError(str(exc)) from exc
+    target=Target.objects.for_user(user).filter(category=category,archived_at__isnull=True).first()
+    cycle=latest_cycle(target) if target else None
+    rent_month=None
+    if target:
+        if not cycle or cycle.status!='open' or cycle.start_date>today or (cycle.end_date_exclusive and cycle.end_date_exclusive<=today):
+            raise ValidationError('This target funding period is closed or expired. Advance or reconcile its target history before adding existing cash.')
+        if target.subtype=='rent':
+            if cycle.rent_months.filter(end_date_exclusive__lte=today,closed_funding_minor__isnull=True).exists():
+                raise ValidationError('Advance elapsed rent funding months before reconciling the current reserve.')
+            rent_month=cycle.rent_months.filter(start_date__lte=today,end_date_exclusive__gt=today,closed_funding_minor__isnull=True).first()
+            if rent_month is None:
+                raise ValidationError('The current rent funding month is not open. Advance the annual schedule first.')
+    # Store the *difference*, never the entered balance, as the ledger credit.
+    amount=str(__import__('decimal').Decimal(diff.difference).scaleb(-p.minor_scale))
+    conv=convert(p.base_currency,amount,'1',p.base_currency,p.minor_scale)
+    event=_checked(FinancialEvent(
+        user=user,kind='opening_cash',category=category,target_cycle=cycle,
+        local_date=today,posting_seq=sequence(user),currency=p.base_currency,
+        original_quantity_text=conv.quantity_text,fx_rate_text='1',base_amount_minor=diff.difference,
+        description='Previously unrecorded existing cash',notes=d['reason'],
+        classification='late_cash_reconciliation',request_key=key(d['key']),request_hash=digest(d),
+        label_snapshot={'category_name':category.name,'base_currency':p.base_currency,'minor_scale':p.minor_scale,
+                        'reconciliation_ref':ref,'verified_balance_minor':diff.verified,
+                        'recorded_before_minor':diff.recorded,'adjustment_minor':diff.difference,
+                        'attested_existing_funds':True}))
+    _checked(LedgerEntry(event=event,category=category,target_cycle=cycle,rent_month=rent_month,
+                          signed_delta_minor=diff.difference,entry_kind='opening_cash'))
+    bump(p,event,'late_cash_reconciled')
+    return event,None
+
+
 def execute(user,p,d):
-    return opening_event(user,p,d) if d['action']=='opening' else reverse_event(user,p,d)
+    return opening_event(user,p,d) if d['action']=='opening' else reconcile_existing_cash(user,p,d) if d['action']=='reconcile' else reverse_event(user,p,d)
 
 
 def outcome(user,e,replacement):
@@ -165,7 +226,7 @@ def outcome(user,e,replacement):
 def existing(user,d):
     e=FinancialEvent.objects.for_user(user).filter(request_key=key(d['key'])).first()
     if not e:return None
-    if e.request_hash!=digest(d) or e.kind!=('opening_cash' if d['action']=='opening' else 'correction_reversal'):raise ValidationError('Request key already used for different data.')
+    if e.request_hash!=digest(d) or e.kind!=('opening_cash' if d['action'] in ('opening','reconcile') else 'correction_reversal'):raise ValidationError('Request key already used for different data.')
     if d['quantity'] and d['action']=='reverse' and not FinancialEvent.objects.for_user(user).filter(request_key=uuid5(key(d['key']),'replacement')).exists():raise ValidationError('Correction receipt is incomplete.')
     validate_journal_links(user)
     return e

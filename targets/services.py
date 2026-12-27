@@ -12,6 +12,7 @@ from engine.allocation import Capacity
 from engine.money import convert, MoneyError, MAX_MINOR
 from finance.models import Category, Target, TargetRevision, TargetCycle, LedgerEntry, FinancialProfile
 from income.services import local_today
+from .validation import validate_combination
 
 # Contract for Day 12: only qualifying expense classifications count as payment.
 PAYMENT_CLASSES = {'ordinary': {'ordinary','living','lifestyle','giving','target_purchase'},
@@ -116,10 +117,11 @@ def create_target(user, revision, data):
     try: c=Category.objects.for_user(user).get(pk=data.get('category'),archived_at__isnull=True)
     except (Category.DoesNotExist,ValueError,ValidationError): raise ValidationError('Select your own active leaf category.')
     kind=data.get('kind'); subtype=data.get('subtype'); name=(data.get('name') or '').strip()
-    if kind not in Target.KINDS or subtype not in Target.SUBTYPES or not name: raise ValidationError('Enter a name and valid target type.')
-    # Debt and rent are obligation categories, not generic uncapped goals.
-    if (c.role in ('debt','rent') and subtype!=c.role) or (subtype=='savings' and c.role!='savings'):
-        raise ValidationError('Target type must match the category obligation.')
+    if not name: raise ValidationError('Enter a name for your target.')
+    if len(name)>120: raise ValidationError('Target name must be 120 characters or fewer.')
+    validate_combination(c.role,subtype,kind)
+    if Target.objects.for_user(user).filter(category=c,archived_at__isnull=True).exists():
+        raise ValidationError('This category already has an active target. Edit it, or create a separate subcategory for another goal.')
     start=month_start(today) if kind in ('monthly','annual') else today
     due=due_value(data.get('due_date'),start)
     end=next_end(kind,start)
@@ -127,7 +129,7 @@ def create_target(user, revision, data):
     # No retroactive attribution: target creation with earlier entries in the initial cycle needs reconciliation.
     prior=LedgerEntry.objects.filter(category=c,event__user=user,event__local_date__gte=start)
     if prior.exclude(Q(event__kind='opening_cash')|Q(event__kind='correction_reversal',event__reverses__kind='opening_cash')).exists():
-        raise ValidationError('This category already has activity in the initial cycle. Reconcile it before creating a target.')
+        raise ValidationError('This category already contains transactions during this funding period. Choose a new subcategory or reconcile its history before creating a target.')
     target=checked(Target(user=user,category=c,kind=kind,subtype=subtype,name=name))
     rev=checked(TargetRevision(target=target,revision=1,amount_minor=money(p,data.get('amount')),start_date=start,due_date=due,frequency=kind,priority=priority_value(data.get('priority',1)),effective_at=timezone.now(),annual_advance_allowed=kind=='annual'))
     # Existing opening cash predates target creation and belongs to initial reserve.

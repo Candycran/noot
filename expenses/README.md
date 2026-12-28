@@ -1,2 +1,3 @@
 # Expenses
-Reserved module boundary. Implementation begins on its approved milestone; no financial functionality is active on Day 4.
+
+Expense entry, classification, validation and recording. Expense operations are reflected in the user-scoped financial ledger.

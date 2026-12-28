@@ -5,6 +5,7 @@ Run on PythonAnywhere only. No credentials are printed or transmitted by this sc
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 from getpass import getpass
 import os
 from pathlib import Path
@@ -110,13 +111,16 @@ def storage_review() -> None:
     with tempfile.TemporaryDirectory(dir=DB_DIR) as temp:
         trial = Path(temp) / 'trial.sqlite3'
         copy = Path(temp) / 'copy.sqlite3'
-        with sqlite3.connect(trial) as source:
-            source.execute('CREATE TABLE smoke (value TEXT NOT NULL)')
-            source.execute('INSERT INTO smoke VALUES (?)', ('test',))
-            source.commit()
-            with sqlite3.connect(copy) as backup:
+        # sqlite3 connection context managers commit/rollback transactions, but
+        # DO NOT close the connection. Explicitly close all handles before the
+        # TemporaryDirectory cleans up files, especially on hosted storage.
+        with closing(sqlite3.connect(trial)) as source:
+            with source:
+                source.execute('CREATE TABLE smoke (value TEXT NOT NULL)')
+                source.execute('INSERT INTO smoke VALUES (?)', ('test',))
+            with closing(sqlite3.connect(copy)) as backup:
                 source.backup(backup)
-        with sqlite3.connect(copy) as restored:
+        with closing(sqlite3.connect(copy)) as restored:
             if restored.execute('PRAGMA integrity_check').fetchone()[0] != 'ok':
                 raise SystemExit('Local SQLite backup integrity check failed.')
             if restored.execute('SELECT value FROM smoke').fetchone()[0] != 'test':

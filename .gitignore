@@ -24,3 +24,10 @@ test-results/
 .DS_Store
 Thumbs.db
 /static/noot/vendor/plotly.min.js
+
+*.log
+*.pid
+*.bak
+noot_improvements/
+*.local
+docs/screenshots/.DS_Store

@@ -15,3 +15,10 @@
 }
 @media(max-width:640px){.noot-auth-mobile-brand .noot-auth-logo{width:176px}}
 @media(prefers-reduced-motion:reduce){.noot-auth-logo{transition:none!important}}
+
+/* Keep account creation visible without bypassing the production registration gate. */
+.noot-auth-signup{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding-top:20px;border-top:1px solid #30394a;text-align:center}
+.noot-auth-signup-prompt{margin:0;color:#ccd2dd;font:500 14px 'Plus Jakarta Sans',sans-serif}
+.noot-auth-signup-action{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid #69758a;background:#151b26;color:#f3f4f6;font:600 14px 'Plus Jakarta Sans',sans-serif;box-sizing:border-box;text-decoration:none}
+.noot-auth-signup-closed{cursor:not-allowed;opacity:.7}
+.noot-auth-signup-note{margin:0;color:#aab3c4;font:400 12px/1.6 'Plus Jakarta Sans',sans-serif}

@@ -1,2 +1,3 @@
 # Income
-Reserved module boundary. Implementation begins on its approved milestone; no financial functionality is active on Day 4.
+
+Income receipt recording, optional currency conversion, posting and allocation. Recorded income is linked to financial journal events and budget rules.

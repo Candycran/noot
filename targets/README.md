@@ -1,2 +1,3 @@
 # Targets
-Reserved module boundary. Implementation begins on its approved milestone; no financial functionality is active on Day 4.
+
+Savings and debt targets, bill periods and funding progress. Targets and their cycles are tied to the same user-scoped financial records as other Noot features.

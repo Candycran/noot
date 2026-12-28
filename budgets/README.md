@@ -1,2 +1,3 @@
 # Budgets
-Reserved module boundary. Implementation begins on its approved milestone; no financial functionality is active on Day 4.
+
+Budget allocation and financial settings workflows. Rules and category records connect spending priorities with posted financial entries.

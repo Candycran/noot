@@ -1,4 +1,4 @@
-<nav class="grid grid-cols-2 gap-2" aria-label="Account access">
+<nav class="grid {% if allow_registration %}grid-cols-2{% else %}grid-cols-1{% endif %} gap-2" aria-label="Account access">
 <a class="noot-live-tab {% if mode == 'login' %}noot-live-active{% endif %}" href="{% url 'login' %}?layout={{ layout }}">Sign In</a>
 {% if allow_registration %}<a class="noot-live-tab {% if mode == 'register' %}noot-live-active{% endif %}" href="{% url 'register' %}?layout={{ layout }}">Create Account</a>{% endif %}
 </nav>
@@ -14,4 +14,11 @@
 {% if mode == 'login' %}<a class="text-primary" href="{% url 'password_reset' %}?layout={{ layout }}">Forgot password?</a>{% endif %}
 <button class="noot-live-primary" type="submit">{{ submit_label }}</button>
 </form>{% endif %}
+{% if mode == 'login' and not allow_registration %}
+<div class="noot-auth-signup" aria-label="Account creation">
+  <p class="noot-auth-signup-prompt">New to Noot?</p>
+  <span class="noot-auth-signup-action noot-auth-signup-closed" aria-disabled="true">Create Account</span>
+  <p class="noot-auth-signup-note" role="status">Account creation is closed during Noot's private preview.</p>
+</div>
+{% endif %}
 {% if mode == 'reset' or mode == 'notice' or mode == 'confirm' %}<a class="text-primary" href="{% url 'login' %}?layout={{ layout }}">Back to Sign In</a>{% endif %}

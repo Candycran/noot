@@ -1,33 +1,193 @@
-{% if dashboard_error %}<section class="noot-live-card" role="alert"><h2>Dashboard unavailable</h2><p>{{ dashboard_error }}</p><a href="{% url 'dashboard' %}?layout={{ layout }}">Return to current month</a></section>
+{% if dashboard_error %}
+<section class="noot-live-card" role="alert">
+  <h2>Dashboard unavailable</h2>
+  <p>{{ dashboard_error }}</p>
+  <a href="{% url 'dashboard' %}?layout={{ layout }}">Return to current month</a>
+</section>
 {% else %}
-<div class="nd-dashboard">
-<div class="nd-filter"><div><h2 class="font-headline text-headline-md">Financial overview</h2><p class="nd-muted">Activity: {{ dashboard.month_label }} · Balances as of {{ dashboard.today|date:"d M Y" }}</p></div><form method="get" action="{% url 'dashboard' %}" class="nd-filter-form"><input type="hidden" name="layout" value="{{ layout }}"><label for="report-month">Report month</label><input class="noot-live-input" type="month" id="report-month" name="month" value="{{ dashboard.month }}" min="1901-01" max="{{ dashboard.current }}" required><button class="noot-live-tab" type="submit">Apply</button><a class="noot-live-tab" href="{% url 'dashboard' %}?layout={{ layout }}">Current</a></form></div>
-<div class="nd-summary">
-<article class="nd-card nd-hero"><div class="nd-heading"><h2>Available to Spend</h2><span class="material-symbols-outlined text-primary" aria-hidden="true">account_balance_wallet</span></div><p class="nd-large">{{ dashboard.available }}</p><p class="nd-muted">Uncommitted recorded cash after protected reserves and deficits.</p><ul class="nd-list"><li><span>Earmarked reserve</span><strong>{{ dashboard.protected }}</strong></li><li><span>Total recorded cash</span><strong>{{ dashboard.cash }}</strong></li><li><span>Unallocated (included in cash)</span><strong>{{ dashboard.unallocated }}</strong></li></ul><div class="nd-actions"><a class="noot-live-primary" href="{% url 'day8-income' %}?layout={{ layout }}">Record a Win</a><a class="noot-live-tab" href="{% url 'day12-expenses' %}?layout={{ layout }}">Add Expense</a></div></article>
-<div class="nd-metrics">
-<article class="nd-card"><h2>Recorded Income</h2><p class="nd-number nd-green">{{ dashboard.income }}</p><p class="nd-muted">{{ dashboard.income_count }} wins · {{ dashboard.month_label }} (net amount)</p></article>
-<article class="nd-card"><h2>Recorded Expenses</h2><p class="nd-number nd-orange">{{ dashboard.expenses }}</p><p class="nd-muted">{{ dashboard.month_label }} · Excludes deployed principal</p></article>
-<article class="nd-card"><h2>Web3 Capital</h2><p class="nd-number">{{ dashboard.crypto }}</p><p class="nd-muted">Current signed cash reserve</p><p class="nd-muted">Net deployment events (all time): {{ dashboard.deployed }}</p><p class="nd-muted">Capital returns recorded: {{ dashboard.returned }}</p><p class="nd-muted">Outstanding principal at recorded cost: {{ dashboard.outstanding_principal }}</p><a href="{% url 'day15-capital' %}?layout={{ layout }}">Web3 Capital</a></article>
-<article class="nd-card"><h2>Debt &amp; Emergency</h2><p class="nd-muted">Outstanding debt</p><p class="nd-number nd-red">{{ dashboard.debt }}</p><p class="nd-muted">Debt reserve: {{ dashboard.debt_reserve }}</p><p class="nd-muted">Savings reserve</p><p class="nd-number">{{ dashboard.savings }}</p></article>
-</div></div>
-<section class="nd-card"><div class="nd-heading"><h2>Financial position</h2><a href="{% url 'journal-history' %}?layout={{ layout }}">Financial History / Opening cash</a><a href="{% url 'day10-targets' %}?layout={{ layout }}">Targets</a></div><ul class="nd-list"><li><span>Rent reserve</span><strong>{{ dashboard.rent }}</strong></li><li><span>Recorded cash less outstanding debt</span><strong>{{ dashboard.position }}</strong></li><li><span>Combined category shortfalls</span><strong class="nd-red">{{ dashboard.deficit }}</strong></li></ul>{% if dashboard.deficits %}<p class="nd-red">Category deficits reduce available spending.</p><ul class="nd-list">{% for d in dashboard.deficits %}<li><span>{{ d.name }}</span><strong class="nd-red">{{ d.amount }}</strong></li>{% endfor %}</ul>{% endif %}<p class="nd-muted">Balances reflect recorded activity, not verified bank or wallet holdings. {% if not dashboard.opening_recorded %}No opening cash recorded; the ledger begins at zero.{% endif %} Deployed capital is not valued as an asset here.</p></section>
-<div class="nd-charts">
-<article class="nd-card nd-activity"><h2>Income Activity</h2><p class="nd-muted">Six months ending {{ dashboard.month_label }} · Income and expenses</p>{% if not dashboard.signed_trend %}<svg class="nd-trend" viewBox="0 0 320 142" role="img" aria-label="Income and expense activity; exact values in table below"><path d="M8 12 V112 H315" stroke="#69758A" fill="none"/>{% for r in dashboard.trend %}<rect x="{{ r.x }}" y="{{ r.iy }}" width="12" height="{{ r.ih }}" rx="2" fill="#00F5A0"/><rect x="{{ r.ex }}" y="{{ r.ey }}" width="12" height="{{ r.eh }}" rx="2" fill="#F59E80"/><text x="{{ r.tx }}" y="126" text-anchor="middle" fill="#8A94A6" font-size="8">{{ r.month }}</text>{% endfor %}</svg>{% else %}<p class="nd-muted">Net negative adjustments are shown in the signed table.</p>{% endif %}<div class="nd-scroll"><table class="nd-table"><thead><tr><th>Month</th><th class="nd-green">Income</th><th class="nd-orange">Expenses</th></tr></thead><tbody>{% for r in dashboard.trend %}<tr><td>{{ r.month }}</td><td>{{ r.income_text }}</td><td>{{ r.expense_text }}</td></tr>{% endfor %}</tbody></table></div></article>
-<article class="nd-card nd-allocation"><div class="nd-heading"><h2>Income Allocation</h2><a href="{% url 'day7-budgets' %}?layout={{ layout }}">Edit Rules</a></div><p class="nd-muted">Actual final destinations after redistribution · {{ dashboard.month_label }}</p><p class="nd-number">{{ dashboard.income }}</p>{% include 'dashboard/breakdown.html' with breakdown=dashboard.allocation chart_label='Allocated' %}</article>
+<div class="nd-dashboard nd-refined">
+  <div class="nd-toolbar">
+    <div class="nd-toolbar-title">
+      <h2 class="font-headline text-headline-md">Financial overview</h2>
+      <p class="nd-muted">{{ dashboard.month_label }} activity · Balances as of {{ dashboard.today|date:"d M Y" }}</p>
+    </div>
+    <div class="nd-primary-actions" aria-label="Common financial actions">
+      <a class="noot-live-primary" href="{% url 'day8-income' %}?layout={{ layout }}">Record a Win</a>
+      <a class="noot-live-tab" href="{% url 'day12-expenses' %}?layout={{ layout }}">Add Expense</a>
+    </div>
+    <form method="get" action="{% url 'dashboard' %}" class="nd-filter-form nd-period-form">
+      <input type="hidden" name="layout" value="{{ layout }}">
+      <label for="report-month">Report month</label>
+      <input class="noot-live-input" type="month" id="report-month" name="month" value="{{ dashboard.month }}" min="1901-01" max="{{ dashboard.current }}" required>
+      <button class="noot-live-tab" type="submit">Apply</button>
+      <a class="nd-period-current" href="{% url 'dashboard' %}?layout={{ layout }}">Current month</a>
+    </form>
+  </div>
+
+  <div class="nd-summary" aria-label="Key financial figures">
+    <article class="nd-card nd-hero">
+      <h2>Available to Spend</h2>
+      <p class="nd-large">{{ dashboard.available }}</p>
+      <p class="nd-muted">Recorded cash available after protected reserves and category shortfalls.</p>
+      <details class="nd-inline-detail">
+        <summary>View balance breakdown</summary>
+        <ul class="nd-list">
+          <li><span>Earmarked reserve</span><strong>{{ dashboard.protected }}</strong></li>
+          <li><span>Total recorded cash</span><strong>{{ dashboard.cash }}</strong></li>
+          <li><span>Unallocated (included in cash)</span><strong>{{ dashboard.unallocated }}</strong></li>
+        </ul>
+      </details>
+    </article>
+    <div class="nd-metrics">
+      <article class="nd-card nd-metric">
+        <h2>Recorded Income</h2>
+        <p class="nd-number nd-green">{{ dashboard.income }}</p>
+        <p class="nd-muted">{{ dashboard.income_count }} wins · {{ dashboard.month_label }} (net amount)</p>
+      </article>
+      <article class="nd-card nd-metric">
+        <h2>Recorded Expenses</h2>
+        <p class="nd-number nd-orange">{{ dashboard.expenses }}</p>
+        <p class="nd-muted">{{ dashboard.month_label }} · Excludes deployed principal</p>
+      </article>
+      <article class="nd-card nd-metric">
+        <h2>Web3 Capital</h2>
+        <p class="nd-number">{{ dashboard.crypto }}</p>
+        <p class="nd-muted">Current signed cash reserve</p>
+        <details class="nd-inline-detail">
+          <summary>Deployment and returns</summary>
+          <ul class="nd-list">
+            <li><span>Net deployment events (all time)</span><strong>{{ dashboard.deployed }}</strong></li>
+            <li><span>Capital returns recorded</span><strong>{{ dashboard.returned }}</strong></li>
+            <li><span>Outstanding principal at recorded cost</span><strong>{{ dashboard.outstanding_principal }}</strong></li>
+          </ul>
+        </details>
+        <a class="nd-card-link" href="{% url 'day15-capital' %}?layout={{ layout }}">View Web3 Capital</a>
+      </article>
+      <article class="nd-card nd-metric">
+        <h2>Debt &amp; Emergency</h2>
+        <p class="nd-muted">Outstanding debt</p>
+        <p class="nd-number nd-red">{{ dashboard.debt }}</p>
+        <ul class="nd-list nd-compact-list">
+          <li><span>Debt reserve</span><strong>{{ dashboard.debt_reserve }}</strong></li>
+          <li><span>Savings reserve</span><strong>{{ dashboard.savings }}</strong></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+
+  <div class="nd-charts" aria-label="Income and spending analysis">
+    <article class="nd-card nd-activity">
+      <div class="nd-heading"><h2>Income Activity</h2><span class="nd-period-chip">Six-month view</span></div>
+      <p class="nd-muted">Six months ending {{ dashboard.month_label }}. Exact amounts are in the table below.</p>
+      {% if not dashboard.signed_trend %}
+      <div class="nd-chart-legend" aria-label="Chart colours"><span><i class="nd-key nd-key-income" aria-hidden="true"></i>Income</span><span><i class="nd-key nd-key-expense" aria-hidden="true"></i>Expenses</span></div>
+      <svg class="nd-trend" viewBox="0 0 320 142" role="img" aria-label="Six-month income and expense bar chart; exact values in the table below">
+        <path d="M8 12 V112 H315" stroke="#69758A" fill="none"/>
+        {% for r in dashboard.trend %}
+        <g><title>{{ r.month }} income: {{ r.income_text }}</title><rect x="{{ r.x }}" y="{{ r.iy }}" width="12" height="{{ r.ih }}" rx="2" fill="#00F5A0"/></g>
+        <g><title>{{ r.month }} expenses: {{ r.expense_text }}</title><rect x="{{ r.ex }}" y="{{ r.ey }}" width="12" height="{{ r.eh }}" rx="2" fill="#F59E80"/></g>
+        <text x="{{ r.tx }}" y="126" text-anchor="middle" fill="#AEB7C7" font-size="9">{{ r.month }}</text>
+        {% endfor %}
+      </svg>
+      {% else %}<p class="nd-muted">Net negative adjustments are displayed in the signed table below.</p>{% endif %}
+      <div class="nd-scroll">
+        <table class="nd-table">
+          <caption>Monthly income and expenses, six months ending {{ dashboard.month_label }}</caption>
+          <thead><tr><th scope="col">Month</th><th scope="col" class="nd-green">Income</th><th scope="col" class="nd-orange">Expenses</th></tr></thead>
+          <tbody>{% for r in dashboard.trend %}<tr><th scope="row">{{ r.month }}</th><td>{{ r.income_text }}</td><td>{{ r.expense_text }}</td></tr>{% endfor %}</tbody>
+        </table>
+      </div>
+    </article>
+    <article class="nd-card nd-allocation">
+      <div class="nd-heading"><h2>Income Allocation</h2><a href="{% url 'day7-budgets' %}?layout={{ layout }}">Edit Rules</a></div>
+      <p class="nd-muted">Where recorded income went after redistribution · {{ dashboard.month_label }}</p>
+      {% include 'dashboard/breakdown.html' with breakdown=dashboard.allocation chart_label='Allocated' %}
+    </article>
+  </div>
+
+  <div class="nd-details" aria-label="Goals, spending categories and bills">
+    <article class="nd-card nd-targets">
+      <div class="nd-heading"><h2>Target Progress</h2><a href="{% url 'day10-targets' %}?layout={{ layout }}">All Targets</a></div>
+      {% for t in dashboard.targets %}
+      <div class="nd-item">
+        <h3>{{ t.name }}</h3><p class="nd-muted">{{ t.kind|capfirst }} · {{ t.status }}</p>
+        {% if t.elapsed %}
+        <p class="nd-muted">Last recorded cycle, started {{ t.start|date:"d M Y" }}. Advance funding periods on Targets for current progress.</p>
+        {% else %}
+        <progress max="100" value="{{ t.progress }}" aria-label="{{ t.name }} funding progress"></progress>
+        <p>{{ t.funded }} / {{ t.planned }}</p>
+        <p class="nd-muted">Remaining funding: {{ t.remaining }}</p>
+        {% endif %}
+        <p class="nd-muted">Reserve: {{ t.reserve }} · Paid: {{ t.paid }}</p>
+      </div>
+      {% empty %}<p class="nd-muted">No open targets. Configure a goal to see progress.</p>{% endfor %}
+    </article>
+    <article class="nd-card nd-expenses">
+      <h2>Spending by Category</h2>
+      <p class="nd-muted">{{ dashboard.month_label }} · Capital deployment shown separately: {{ dashboard.period_deployed }}</p>
+      {% include 'dashboard/breakdown.html' with breakdown=dashboard.expense_breakdown chart_label='Expenses' %}
+    </article>
+    <article class="nd-card nd-bills">
+      <div class="nd-heading"><h2>Recurring Bills</h2><a href="{% url 'day10-bills' %}?layout={{ layout }}">Manage</a></div>
+      {% for b in dashboard.bills %}
+      <div class="nd-item">
+        <h3>{{ b.name }}</h3><p>{{ b.planned }}</p>
+        <p class="nd-muted">{% if b.elapsed %}Period update required{% else %}{{ b.payment }} · {{ b.status }}{% endif %}</p>
+        <p class="nd-muted">Paid: {{ b.paid }} · Reserve: {{ b.reserve }}{% if b.due %} · Configured due date: {{ b.due|date:"d M Y" }}{% endif %}</p>
+      </div>
+      {% empty %}<p class="nd-muted">No recurring bills configured.</p>{% endfor %}
+    </article>
+  </div>
+
+  <section class="nd-card nd-recent" aria-labelledby="nd-recent-heading">
+    <div class="nd-heading">
+      <h2 id="nd-recent-heading">Recent Transactions</h2>
+      <div class="nd-actions"><a href="{% url 'day8-income' %}?layout={{ layout }}">Income Log</a><a href="{% url 'day12-expenses' %}?layout={{ layout }}">Expense Log</a></div>
+    </div>
+    <p class="nd-muted">Latest eight transactions in {{ dashboard.month_label }}</p>
+    {% for e in dashboard.recent %}
+    <div class="nd-recent-row">
+      <div>{% if e.receipt %}<a href="{% url e.receipt e.id %}?layout={{ layout }}">{{ e.description }}</a>{% else %}<strong>{{ e.description }}</strong>{% endif %}
+        <p class="nd-muted">{{ e.day|date:"d M Y" }} · {{ e.label }} · {{ e.kind }}</p>
+        <p class="nd-muted">Original: {{ e.original }}</p>
+      </div>
+      <strong class="{% if e.positive %}nd-green{% else %}nd-orange{% endif %}">{{ e.amount }}</strong>
+    </div>
+    {% empty %}<p>No recorded transactions in this month.</p>{% endfor %}
+  </section>
+
+  <section class="nd-supporting" aria-label="Additional financial details">
+    <details class="nd-card nd-support-detail">
+      <summary>Financial position and reserves</summary>
+      <div class="nd-heading nd-support-links">
+        <a href="{% url 'journal-history' %}?layout={{ layout }}">Financial History / Opening cash</a>
+        <a href="{% url 'day10-targets' %}?layout={{ layout }}">Targets</a>
+      </div>
+      <ul class="nd-list">
+        <li><span>Rent reserve</span><strong>{{ dashboard.rent }}</strong></li>
+        <li><span>Recorded cash less outstanding debt</span><strong>{{ dashboard.position }}</strong></li>
+        <li><span>Combined category shortfalls</span><strong class="nd-red">{{ dashboard.deficit }}</strong></li>
+      </ul>
+      {% if dashboard.deficits %}
+      <p class="nd-red">Category deficits reduce available spending.</p>
+      <ul class="nd-list">{% for d in dashboard.deficits %}<li><span>{{ d.name }}</span><strong class="nd-red">{{ d.amount }}</strong></li>{% endfor %}</ul>
+      {% endif %}
+      <p class="nd-muted">Balances reflect recorded activity, not verified bank or wallet holdings. {% if not dashboard.opening_recorded %}No opening cash recorded; the ledger begins at zero.{% endif %} Deployed capital is not valued as an asset here.</p>
+    </details>
+    <details class="nd-card nd-support-detail nd-flow-card">
+      <summary>Recorded Cash Movement</summary>
+      <div class="nd-heading nd-support-links"><a href="{% url 'journal-history' %}?layout={{ layout }}">View Financial History</a></div>
+      <p class="nd-muted">Net ledger movements during {{ dashboard.month_label }}. Existing cash and returned principal are separate from earned income.</p>
+      <p class="nd-number">{{ dashboard.flow.net }}</p>
+      <ul class="nd-list">
+        <li><span>Income received</span><strong class="nd-green">{{ dashboard.flow.income }}</strong></li>
+        <li><span>Ordinary expenses</span><strong class="nd-orange">{{ dashboard.flow.expense }}</strong></li>
+        <li><span>Web3 principal deployed</span><strong>{{ dashboard.flow.deployed }}</strong></li>
+        <li><span>Principal returned</span><strong>{{ dashboard.flow.returned }}</strong></li>
+        <li><span>Existing cash adjustments</span><strong>{{ dashboard.flow.existing }}</strong></li>
+      </ul>
+      <p class="nd-muted">Figures include posted reversals. This month's net movement is not the same as the all-time cash balance.</p>
+    </details>
+  </section>
 </div>
-<section class="nd-card nd-flow-card" aria-labelledby="nd-flow-heading"><div class="nd-heading"><h2 id="nd-flow-heading">Recorded Cash Movement</h2><a href="{% url 'journal-history' %}?layout={{ layout }}">View Financial History</a></div>
-<p class="nd-muted">Net ledger movements during {{ dashboard.month_label }}. Existing cash and returned principal are separate from earned income.</p>
-<p class="nd-number">{{ dashboard.flow.net }}</p>
-<ul class="nd-list"><li><span>Income received</span><strong class="nd-green">{{ dashboard.flow.income }}</strong></li>
-<li><span>Ordinary expenses</span><strong class="nd-orange">{{ dashboard.flow.expense }}</strong></li>
-<li><span>Web3 principal deployed</span><strong>{{ dashboard.flow.deployed }}</strong></li>
-<li><span>Principal returned</span><strong>{{ dashboard.flow.returned }}</strong></li>
-<li><span>Existing cash adjustments</span><strong>{{ dashboard.flow.existing }}</strong></li></ul>
-<p class="nd-muted">Figures include posted reversals. This month's net movement is not the same as the all-time cash balance.</p></section>
-<div class="nd-details">
-<article class="nd-card nd-targets"><div class="nd-heading"><h2>Target Progress</h2><a href="{% url 'day10-targets' %}?layout={{ layout }}">All Targets</a></div>{% for t in dashboard.targets %}<div class="nd-item"><h3>{{ t.name }}</h3><p class="nd-muted">{{ t.kind|capfirst }} · {{ t.status }}</p>{% if t.elapsed %}<p class="nd-muted">Last recorded cycle, started {{ t.start|date:"d M Y" }}. Advance funding periods on Targets for current progress.</p>{% else %}<progress max="100" value="{{ t.progress }}" aria-label="{{ t.name }} funding progress"></progress><p>{{ t.funded }} / {{ t.planned }}</p><p class="nd-muted">Remaining funding: {{ t.remaining }}</p>{% endif %}<p class="nd-muted">Reserve: {{ t.reserve }} · Paid: {{ t.paid }}</p></div>{% empty %}<p class="nd-muted">No open targets. Configure a goal to see progress.</p>{% endfor %}</article>
-<article class="nd-card nd-expenses"><h2>Expenses</h2><p class="nd-number nd-orange">{{ dashboard.expenses }}</p><p class="nd-muted">{{ dashboard.month_label }} · Capital deployment separate: {{ dashboard.period_deployed }}</p>{% include 'dashboard/breakdown.html' with breakdown=dashboard.expense_breakdown chart_label='Expenses' %}</article>
-<article class="nd-card nd-bills"><div class="nd-heading"><h2>Recurring Bills</h2><a href="{% url 'day10-bills' %}?layout={{ layout }}">Manage</a></div>{% for b in dashboard.bills %}<div class="nd-item"><h3>{{ b.name }}</h3><p>{{ b.planned }}</p><p class="nd-muted">{% if b.elapsed %}Period update required{% else %}{{ b.payment }} · {{ b.status }}{% endif %}</p><p class="nd-muted">Paid: {{ b.paid }} · Reserve: {{ b.reserve }}{% if b.due %} · Configured due date: {{ b.due|date:"d M Y" }}{% endif %}</p></div>{% empty %}<p class="nd-muted">No recurring bills configured.</p>{% endfor %}</article>
-</div>
-<section class="nd-card nd-recent"><div class="nd-heading"><h2>Recent Transactions</h2><div class="nd-actions"><a href="{% url 'day8-income' %}?layout={{ layout }}">Income Log</a><a href="{% url 'day12-expenses' %}?layout={{ layout }}">Expense Log</a></div></div><p class="nd-muted">Latest eight transactions in {{ dashboard.month_label }}</p>{% for e in dashboard.recent %}<div class="nd-recent-row"><div>{% if e.receipt %}<a href="{% url e.receipt e.id %}?layout={{ layout }}">{{ e.description }}</a>{% else %}<strong>{{ e.description }}</strong>{% endif %}<p class="nd-muted">{{ e.day|date:"d M Y" }} · {{ e.label }} · {{ e.kind }}</p><p class="nd-muted">Original: {{ e.original }}</p></div><strong class="{% if e.positive %}nd-green{% else %}nd-orange{% endif %}">{{ e.amount }}</strong></div>{% empty %}<p>No recorded transactions in this month.</p>{% endfor %}</section>
-</div>{% endif %}
+{% endif %}
